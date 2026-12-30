@@ -53,7 +53,7 @@ export function createCartFeedback({doc = document, reducedMotion} = {}) {
     host ||= modal || doc.body;
     if (!host?.isConnected || (modal && !modal.contains(host))) return false;
     target ||= host.matches?.('dialog') ? host.querySelector('.smeet-cart-header-count')
-      : [...doc.querySelectorAll('.mobile-quick-nav .quick-order,.header-bag')].find(visible)
+      : [...doc.querySelectorAll('.route-header-bag,.mobile-quick-nav [data-cart-open],.header-bag')].find(visible)
         || [...doc.querySelectorAll('[data-cart-open]')].find(visible);
     if (!visible(target) || (modal && !modal.contains(target))) return false;
     decorate(trigger);

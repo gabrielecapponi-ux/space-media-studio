@@ -147,7 +147,7 @@ ${buttons}
         <div id="simple-menu-groups">
 ${panels}
         </div>
-        <div class="menu-meta menu-price-note"><p><strong>Su Glovo, gli stessi prezzi dei prodotti in negozio.</strong></p><p>Promozioni soggette a disponibilità. Verifica su Glovo il prezzo finale, la consegna e le eventuali commissioni.</p></div>
+        <div class="menu-meta menu-price-note"><p><strong>I prezzi su Glovo possono variare.</strong></p><p>Prima di ordinare, controlla le offerte e il costo della consegna.</p></div>
       </section>`.replace(/[ \t]+$/gm, '');
 
 const outputPath = path.join(root, 'outputs/menu-section.html');

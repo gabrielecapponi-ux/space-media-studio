@@ -3,8 +3,6 @@ import {mountOpeningHours} from './opening-hours.js';
 import './cart-feedback.css';
 import { mountSimpleMenu } from './menu-simple.js';
 import { mountDetailMotion } from './menu-detail-motion.js';
-import { mountOriginalOpening } from './original-opening.js';
-import { mountTruckTour } from './truck-tour.js';
 import { mountServiceMotion } from './service-motion.js';
 import { mountCart, formatCents, productUnitCents, GLOVO_URL, PICKUP_PHONE } from './cart.js';
 import products from '../data/menu.json';
@@ -16,18 +14,19 @@ import {mountMenuBoard} from './menu-board.js';
 import {motionViewport, motionExposure} from './motion-viewport.js';
 import {selectFoodVideo, recordFoodTransfer} from './food-media-source.js';
 import './cinematic.css';
-import {mountRiderHero} from './rider-hero.js';
-import './rider-hero.css';
 import {mountHeaderSize} from './header-size.js';
 import './persistent-header.css';
 import './featured-triplo.css';
+import {mountFestival} from './festival.js';
+import './festival.css';
 
 const $ = query => document.querySelector(query);
 const $$ = query => [...document.querySelectorAll(query)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const lifecycle = new AbortController();
 const {signal} = lifecycle;
-let disposed = false, paused = false, introActive = !$('#rider-hero'), serviceMotion, intro, truckEvents, appetiteMotion, menuBoard, bagRider;
+let festival;
+let disposed = false, paused = false, serviceMotion, appetiteMotion, menuBoard;
 const mobileFinish = mountMobileFinish({reducedMotion:reduced});
 const openingHours = mountOpeningHours();
 const headerSize = mountHeaderSize({root:$('[data-persistent-header]')});
@@ -45,14 +44,12 @@ let filmDwell = null, filmEndTimer = null, filmLoadTimer = null, filmFrameReques
 const filmTouch = matchMedia('(hover: none), (pointer: coarse)');
 const filmConnection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
 
-// The scroll-driven rider opens the page; the original preparation film remains
-// available for replay. Menu content stays in HTML throughout.
 const cart = mountCart({products, presentation, reducedMotion:reduced, channels:{
   glovo:{verified:true, url:GLOVO_URL}, pickup:{verified:true, phone:PICKUP_PHONE},
 }});
 
 // Signature follows the same finite visits as the product cards. No loop.
-const filmBlocked = () => paused || reduced.matches || introActive || filmConnection?.saveData
+const filmBlocked = () => paused || reduced.matches || filmConnection?.saveData
   || document.hidden || document.body.classList.contains('motion-paused') || Boolean(document.querySelector('dialog[open]'));
 function renderFilmButton() {
   if (!filmButton) return;
@@ -129,9 +126,10 @@ function syncFilm() {
   renderFilmButton();
 }
 function syncMotion() {
-  const stopped = paused || reduced.matches || introActive;
+  const stopped = paused || reduced.matches;
   document.body.classList.toggle('motion-paused', stopped);
-  mobileFinish.setPaused(stopped); serviceMotion?.setPaused(stopped); truckEvents?.setPaused(stopped); appetiteMotion?.setPaused(stopped); menuBoard?.setPaused(stopped); bagRider?.setPaused(stopped); syncFilm();
+  festival?.setPaused(paused);
+  mobileFinish.setPaused(stopped); serviceMotion?.setPaused(stopped); appetiteMotion?.setPaused(stopped); menuBoard?.setPaused(stopped); syncFilm();
   if (motionButton) {
     motionButton.setAttribute('aria-pressed', String(stopped));
     motionButton.disabled = reduced.matches;
@@ -233,8 +231,8 @@ const modalObserver = typeof MutationObserver === 'function' ? new MutationObser
 [dialog, $('#smeet-cart')].filter(Boolean).forEach(modal => modalObserver?.observe(modal,{attributes:true,attributeFilter:['open']}));
 modalObserver?.observe(document.body,{attributes:true,attributeFilter:['class']});
 motionButton?.addEventListener('click', () => {paused = !paused; syncMotion();}, {signal});
-truckEvents = mountTruckTour({root:$('#truck'), reducedMotion:reduced});
-bagRider = mountRiderHero({root:$('#rider-hero'), reducedMotion:reduced});
+festival = mountFestival(reduced, signal);
+$("#replay-intro").hidden=false;
 syncMotion();
 
 // A photographic detail keeps the product, ingredients and purchase together.
@@ -400,10 +398,10 @@ const menu = mountSimpleMenu({root:menuRoot, onOpenProduct:showProduct});
 appetiteMotion = mountAppetiteMotion({root:menuRoot, entries:appetiteMedia, reducedMotion:reduced, paused:true});
 menuBoard = mountMenuBoard({root:$('#menu-board'), reducedMotion:reduced, paused:true});
 
-// The opening is intentionally replayable; service objects never loop.
 $('#replay-intro')?.addEventListener('click', () => {
-  introActive = true; syncMotion();
-  intro?.replay();
+  paused = false;
+  syncMotion();
+  festival.replay();
 }, {signal});
 
 if ($('#year')) $('#year').textContent = new Date().getFullYear();
@@ -419,19 +417,9 @@ mapButton?.addEventListener('click', async () => {
     if (status) status.textContent = 'La mappa animata non è disponibile. Puoi usare le indicazioni qui sotto.';
   }
 }, {signal});
-// The original morning and dressing film opens the visit; the footer can replay it.
-intro = mountOriginalOpening({reducedMotion:reduced, autoStart:!$('#rider-hero'), onComplete:() => {
-  if (disposed) return;
-  introActive = false;
-  if (motionButton) motionButton.hidden = false;
-  if (!serviceMotion) serviceMotion = mountServiceMotion({root:document, reducedMotion:reduced, includeMenuImages:false});
-  syncMotion();
-}});
-if (!introActive) {
-  if (motionButton) motionButton.hidden = false;
-  serviceMotion = mountServiceMotion({root:document, reducedMotion:reduced, includeMenuImages:false});
-  syncMotion();
-}
+if (motionButton) motionButton.hidden = false;
+serviceMotion = mountServiceMotion({root:document, reducedMotion:reduced, includeMenuImages:false});
+syncMotion();
 window.addEventListener('pagehide', event => {
   if (event.persisted) return;
   disposed = true; detailRevision++; lifecycle.abort();
@@ -442,10 +430,9 @@ window.addEventListener('pagehide', event => {
   ingredientsHeading?.remove(); dialog?.classList.remove('photo-detail-dialog');
   appetiteMotion?.dispose();
   menuBoard?.dispose();
-  truckEvents?.dispose();
-  bagRider?.dispose();
+  festival.dispose();
   if (dialog?.open) dialog.close();
   restoreDetailPage(false);
-  intro?.dispose(); serviceMotion?.dispose(); menu.dispose(); cart.dispose();
+  serviceMotion?.dispose(); menu.dispose(); cart.dispose();
   outsideProductLinks.forEach(link => link.removeAttribute('aria-haspopup'));
 });

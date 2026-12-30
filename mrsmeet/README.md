@@ -39,3 +39,13 @@ npm run check:schema
 Il comando controlla le sei pagine ed esegue nove test versionati in `scripts/structured-data.test.mjs`, inclusi corrispondenza di prezzi e orari, ordine dei prodotti, immagini esistenti, idempotenza ed escaping. Dopo una modifica ai dati, eseguire `npm run build` per rigenerare il JSON-LD prima del controllo. Il generatore senza argomenti prepara copie di revisione locali senza modificare le pagine.
 
 I tipi seguono [Schema.org MenuItem](https://schema.org/MenuItem) e le [indicazioni Google per LocalBusiness](https://developers.google.com/search/docs/appearance/structured-data/local-business). Il 9 novembre 2026 il validatore Schema.org ha riportato zero errori e zero avvisi per i due tipi di pagina. Il Rich Results Test di Google ha richiesto accesso e non ha prodotto un risultato. La correttezza del markup non garantisce la comparsa di risultati avanzati nella ricerca.
+
+## Apertura e food truck · 30 dicembre 2026
+
+La home e le varianti hanno un unico film muto di 16,6 secondi a 30 fps. Il montaggio è indipendente dallo scroll. La prima visita avvia il film quando è in vista. Pausa, replay, visibilità della pagina, finestre di dialogo, movimento ridotto e risparmio dati sono gestiti da `src/festival.js`. Il video è facoltativo per l’ordine. Le ancore principali sono `#menu`, `#truck`, `#dove-siamo` e `#orari`.
+
+I quattro MP4 in `public/festival` derivano dalla scena originale in `src/palco.js`, con mascotte, carico, clienti e ambiente in `attore.js`, `carico.js`, `fila.js` e `scenografia.js`. Il master HDR parte dal buffer lineare a virgola mobile. La conversione in BT.2020 e PQ precede la codifica HEVC a 10 bit, con H.264 BT.709 per i dispositivi standard. Le versioni mobile hanno un’inquadratura 4:3. Il server deve accettare richieste Range sui video e il MIME video/mp4. La build ordinaria riusa i film già esportati. Lo sviluppo della scena e i master restano separati dalla pubblicazione.
+
+`src/smeet-truck.js` carica la scena interattiva in prossimità della sezione. Tre ambienti e tre viste, trascinamento orizzontale, tasti freccia e Home. In assenza di WebGL restano le illustrazioni e il contatto. La scelta prepara una mail, che l’utente deve inviare. Le ambientazioni sono illustrative.
+
+Il sacchetto memorizza la lista localmente. Il collegamento HTTPS a [Mr Smeet su Glovo](https://glovoapp.com/it/it/parma/stores/mr-smeet-pmf) apre la scheda del locale sul web o nell’app secondo il dispositivo. Le [API partner](https://qcommerce.developer.glovoapp.com/api-specifications) consultate non documentano un’importazione pubblica del carrello. La copia della lista è separata e i prezzi sono indicativi. Il ritiro si concorda per telefono.

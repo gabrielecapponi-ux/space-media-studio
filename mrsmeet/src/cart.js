@@ -73,8 +73,8 @@ export function createCartModel(products, stored = null) {
 
 export function buildOrderText(snapshot) {
   const lines = snapshot.items.map(item => `${item.quantity} × ${item.name} — ${formatCents(item.lineCents)}`);
-  return ['Il mio sacchetto Mr Smeet',...lines,'',`Totale prodotti: ${formatCents(snapshot.totalCents)}`,
-    'Prezzi e disponibilità da confermare sul canale scelto.'].join('\n');
+  return ['Il mio sacchetto Mr Smeet',...lines,'',`Totale indicativo: ${formatCents(snapshot.totalCents)}`,
+    'Prezzi e disponibilità da confermare. Consegna esclusa.'].join('\n');
 }
 
 /** A phone number is not evidence of WhatsApp availability. Explicit verification is required. */
@@ -94,7 +94,7 @@ export function mountCart({products = [], channels = {}, presentation = {}, redu
   const controller = new AbortController(), {signal} = controller;
   const media = typeof reducedMotion === 'object' && reducedMotion !== null
     ? reducedMotion : typeof reducedMotion === 'boolean' ? null : view.matchMedia?.('(prefers-reduced-motion: reduce)');
-  let disposed = false, opener = null, overflow = null, panel = 'bag', animation = null;
+  let disposed = false, opener = null, overflow = null, animation = null;
   let copyTimer = null, revision = 0, locked = false, isFallback = false;
   const dialog = doc.createElement('dialog');
   dialog.id = 'smeet-cart';
@@ -110,36 +110,35 @@ export function mountCart({products = [], channels = {}, presentation = {}, redu
       <section class="smeet-cart-empty">
         <img src="./images/original-logo.png" width="500" height="491" alt="" loading="lazy" decoding="async">
         <h3>Il sacchetto è vuoto</h3>
-        <p>Scegli un prodotto dal menù e tocca «Aggiungi».</p>
-        <button type="button" class="smeet-cart-button" data-cart-action="continue">SCEGLI DAL MENÙ <span aria-hidden="true">↗</span></button>
+        <p>Tocca «Aggiungi» accanto al tuo panino preferito.</p>
+        <button type="button" class="smeet-cart-button" data-cart-action="continue">Vai al menù <span aria-hidden="true">→</span></button>
       </section>
       <section class="smeet-cart-bag" aria-label="Prodotti nel sacchetto" hidden>
         <ul class="smeet-cart-items"></ul>
-        <button type="button" class="smeet-cart-text-button" data-cart-action="continue">Continua a scegliere</button>
-      </section>
-      <section class="smeet-cart-checkout" hidden aria-labelledby="smeet-cart-checkout-title">
-        <button type="button" class="smeet-cart-text-button" data-cart-action="back">← Modifica il sacchetto</button>
-        <h3 id="smeet-cart-checkout-title" tabindex="-1">Consegna o ritiro?</h3>
-        <ul class="smeet-cart-summary" aria-label="Riepilogo dei prodotti"></ul>
-        <button type="button" class="smeet-cart-copy" data-cart-action="copy"><span aria-hidden="true">▣</span> Copia la mia lista</button>
+        <button type="button" class="smeet-cart-text-button" data-cart-action="continue">Torna al menù</button>
         <div class="smeet-cart-copy-fallback" hidden>
-          <label for="smeet-cart-copy-text">Seleziona e copia la lista:</label>
-          <textarea id="smeet-cart-copy-text" readonly rows="6" spellcheck="false"></textarea>
-        </div>
-        <p class="smeet-cart-copy-status" role="status" aria-live="polite"></p>
-        <div class="smeet-cart-channel-list">
-          <a class="smeet-cart-channel smeet-cart-glovo" href="${GLOVO_URL}" target="_blank" rel="noopener noreferrer" aria-label="Continua su Glovo, si apre in una nuova scheda"><span><small>CONSEGNA A CASA</small><strong>Continua su Glovo</strong></span><span aria-hidden="true">↗</span></a>
-          <p class="smeet-cart-same-price">Su Glovo, gli stessi prezzi dei prodotti in negozio.</p>
-          <p class="smeet-cart-handoff">Il sacchetto non viene trasferito automaticamente su Glovo. Copia la lista e scegli gli stessi prodotti.</p>
-          <a class="smeet-cart-channel smeet-cart-phone" href="tel:${PICKUP_PHONE}"><span><small>PREFERISCI IL RITIRO?</small><strong>Chiama Mr Smeet</strong><em>0521 179 2168</em></span><span aria-hidden="true">↗</span></a>
-          <a class="smeet-cart-channel smeet-cart-whatsapp" hidden target="_blank" rel="noopener noreferrer"><span><small>SCRIVI A MR SMEET</small><strong>Apri WhatsApp con la lista</strong></span><span aria-hidden="true">↗</span></a>
+          <label for="smeet-cart-copy-text">Copia il testo selezionato</label>
+          <textarea id="smeet-cart-copy-text" readonly rows="4" spellcheck="false"></textarea>
         </div>
       </section>
     </div>
     <footer class="smeet-cart-footer" hidden>
-      <div class="smeet-cart-total"><div><span>Totale prodotti</span><small class="smeet-cart-quantity"></small></div><strong class="smeet-cart-total-value"></strong></div>
-      <button type="button" class="smeet-cart-button smeet-cart-checkout-button" data-cart-action="checkout">SCEGLI COME ORDINARE <span aria-hidden="true">↗</span></button>
-      <p class="smeet-cart-price-note">Totale indicativo. Verifica promozioni e disponibilità sul canale scelto. Consegna ed eventuali commissioni sono escluse.</p>
+      <div class="smeet-cart-total"><div><span>Totale indicativo</span><small class="smeet-cart-quantity"></small></div><strong class="smeet-cart-total-value"></strong></div>
+      <a class="smeet-cart-channel smeet-cart-glovo" href="${GLOVO_URL}" aria-describedby="smeet-cart-handoff">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        <strong>Apri Mr Smeet su Glovo</strong>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+      </a>
+      <p class="smeet-cart-handoff" id="smeet-cart-handoff">Su Glovo dovrai aggiungere di nuovo i prodotti. Lì trovi il prezzo finale con la consegna.</p>
+      <div class="smeet-cart-options">
+        <button type="button" class="smeet-cart-copy" data-cart-action="copy">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="7" width="14" height="14" rx="3"/><path d="M15 4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v8a2 2 0 0 0 2 2"/></svg>
+          <span>Copia la lista</span>
+        </button>
+        <a class="smeet-cart-phone" href="tel:${PICKUP_PHONE}"><strong>Chiama per il ritiro</strong><span>0521 179 2168</span></a>
+      </div>
+      <p class="smeet-cart-copy-status smeet-cart-announcement" role="status" aria-live="polite"></p>
+      <a class="smeet-cart-channel smeet-cart-whatsapp" hidden target="_blank" rel="noopener noreferrer">Apri WhatsApp con la lista</a>
     </footer>`;
   doc.body.append(dialog);
   const announcement = doc.createElement('p');
@@ -153,8 +152,7 @@ export function mountCart({products = [], channels = {}, presentation = {}, redu
   const addFeedback = createCartFeedback({doc,reducedMotion:media || reducedMotion});
   const $ = selector => dialog.querySelector(selector);
   const closeButton = $('.smeet-cart-close'), list = $('.smeet-cart-items');
-  const checkoutHeading = $('#smeet-cart-checkout-title');
-  const copyButton = $('[data-cart-action="copy"]'), copyFallback = $('.smeet-cart-copy-fallback');
+  const copyLabel = $('[data-cart-action="copy"] span'), copyFallback = $('.smeet-cart-copy-fallback');
   const copyText = $('#smeet-cart-copy-text'), copyStatus = $('.smeet-cart-copy-status');
   const create = (tag,className,text) => {
     const node = doc.createElement(tag);
@@ -198,7 +196,6 @@ export function mountCart({products = [], channels = {}, presentation = {}, redu
     const active = doc.activeElement;
     const focusAction = list.contains(active) ? active?.dataset.cartAction : null;
     const focusId = focusAction ? active?.dataset.cartId : null;
-    if (!snapshot.quantity) panel = 'bag';
     const fragment = doc.createDocumentFragment();
     for (const item of snapshot.items) {
       const row = create('li','smeet-cart-item');
@@ -223,24 +220,14 @@ export function mountCart({products = [], channels = {}, presentation = {}, redu
       row.append(image,info,price); fragment.append(row);
     }
     list.replaceChildren(fragment);
-    const summary = doc.createDocumentFragment();
-    snapshot.items.forEach(item => {
-      const row = create('li');
-      row.append(create('span','',`${item.quantity} × ${item.name}`),create('strong','',formatCents(item.lineCents)));
-      summary.append(row);
-    });
-    $('.smeet-cart-summary').replaceChildren(summary);
     $('.smeet-cart-empty').hidden = snapshot.quantity > 0;
-    $('.smeet-cart-bag').hidden = !snapshot.quantity || panel !== 'bag';
-    $('.smeet-cart-checkout').hidden = !snapshot.quantity || panel !== 'checkout';
+    $('.smeet-cart-bag').hidden = !snapshot.quantity;
     $('.smeet-cart-footer').hidden = !snapshot.quantity;
-    $('.smeet-cart-checkout-button').hidden = panel === 'checkout';
     $('.smeet-cart-total-value').textContent = formatCents(snapshot.totalCents);
     $('.smeet-cart-quantity').textContent = `${snapshot.quantity} ${snapshot.quantity === 1 ? 'prodotto' : 'prodotti'}`;
-    dialog.dataset.panel = panel;
     copyFallback.hidden = true; copyStatus.textContent = '';
     view.clearTimeout(copyTimer); copyTimer = null;
-    copyButton.innerHTML = '<span aria-hidden="true">▣</span> Copia la mia lista';
+    copyLabel.textContent = 'Copia la lista';
     const whatsapp = $('.smeet-cart-whatsapp'), whatsappUrl = verifiedWhatsAppUrl(channels,buildOrderText(snapshot));
     whatsapp.hidden = !whatsappUrl;
     if (whatsappUrl) {
@@ -253,7 +240,7 @@ export function mountCart({products = [], channels = {}, presentation = {}, redu
         || list.querySelector('button') || $('[data-cart-action="continue"]');
       target?.focus({preventScroll:true});
     } else if (dialog.open && dialog.contains(active) && active.closest?.('[hidden]')) {
-      const target = panel === 'checkout' ? copyButton : snapshot.quantity ? list.querySelector('button') : $('[data-cart-action="continue"]');
+      const target = snapshot.quantity ? list.querySelector('button') : $('[data-cart-action="continue"]');
       (target || closeButton).focus({preventScroll:true});
     }
     return snapshot;
@@ -305,7 +292,7 @@ export function mountCart({products = [], channels = {}, presentation = {}, redu
     if ([...doc.querySelectorAll('dialog[open]')].some(other => other !== dialog)) return false;
     addFeedback.cancel();
     opener = from?.isConnected ? from : doc.activeElement;
-    panel = 'bag'; render();
+    render();
     overflow = {value:doc.body.style.getPropertyValue('overflow'),priority:doc.body.style.getPropertyPriority('overflow')};
     doc.body.style.setProperty('overflow','hidden'); locked = true;
     try {
@@ -334,14 +321,15 @@ export function mountCart({products = [], channels = {}, presentation = {}, redu
     } catch { /* A selectable fallback works without clipboard permission. */ }
     if (disposed || !dialog.open || token !== revision) return;
     if (copied) {
-      copyButton.textContent = 'Lista copiata ✓';
-      copyStatus.textContent = 'Lista copiata. Ora scegli come ordinare.';
+      copyLabel.textContent = 'Lista copiata';
+      copyStatus.textContent = 'Lista copiata negli appunti.';
       view.clearTimeout(copyTimer);
-      copyTimer = view.setTimeout(() => { if (!disposed) copyButton.innerHTML = '<span aria-hidden="true">▣</span> Copia la mia lista'; },2500);
+      copyTimer = view.setTimeout(() => { if (!disposed) copyLabel.textContent = 'Copia la lista'; },2500);
     } else {
       copyFallback.hidden = false; copyText.value = text;
       copyStatus.textContent = 'Seleziona e copia il testo della lista.';
       copyText.focus({preventScroll:true}); copyText.select();
+      copyText.setSelectionRange?.(0, text.length);
       copyText.scrollIntoView?.({block:'nearest',behavior:'auto'});
     }
   }
@@ -363,10 +351,6 @@ export function mountCart({products = [], channels = {}, presentation = {}, redu
           menu.querySelector('[data-menu-filter][aria-pressed="true"]')?.focus({preventScroll:true});
         } else view.location.assign(menuHref);
       }
-    } else if (action === 'checkout' || action === 'back') {
-      panel = action === 'checkout' ? 'checkout' : 'bag'; render();
-      $('.smeet-cart-content').scrollTop = 0;
-      (panel === 'checkout' ? checkoutHeading : list.querySelector('button') || closeButton).focus({preventScroll:true});
     } else if (action === 'copy') { void copySummary(); }
     else if (['increase','decrease','remove'].includes(action)) {
       const id = button.dataset.cartId, item = model.snapshot().items.find(row => row.id === id);

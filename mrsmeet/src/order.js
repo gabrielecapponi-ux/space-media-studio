@@ -2,16 +2,15 @@ import products from '../data/menu.json';
 import {mountOpeningHours} from './opening-hours.js';
 import './cart-feedback.css';
 import presentation from '../data/menu-presentation.json';
-import {mountOriginalOpening} from './original-opening.js';
 import {mountServiceMotion} from './service-motion.js';
 import {mountCart, GLOVO_URL, PICKUP_PHONE} from './cart.js';
 
 const launchers = [...document.querySelectorAll('[data-cart-open]')];
 const feedback = document.querySelector('[data-order-feedback]');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-let cart, serviceMotion;
+let cart;
 const openingHours = mountOpeningHours();
-const intro = mountOriginalOpening({reducedMotion,onComplete:() => {serviceMotion ||= mountServiceMotion({root:document,reducedMotion});}});
+const serviceMotion = mountServiceMotion({root:document,reducedMotion});
 
 try {
   cart = mountCart({
@@ -24,11 +23,11 @@ try {
     reducedMotion,
     menuHref: document.querySelector('[data-order-feedback] a')?.getAttribute('href') || './index.html#menu',
   });
-  launchers.forEach(button => {button.disabled = false;});
+  launchers.forEach(button => {button.hidden = false;});
 } catch {
   if (feedback) feedback.hidden = false;
 }
 
 window.addEventListener('pagehide', event => {
-  if (!event.persisted) {intro.dispose(); serviceMotion?.dispose(); cart?.dispose(); openingHours.dispose();}
+  if (!event.persisted) {serviceMotion.dispose(); cart?.dispose(); openingHours.dispose();}
 });
