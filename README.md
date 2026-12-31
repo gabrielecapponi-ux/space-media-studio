@@ -4,7 +4,7 @@ Studio creativo di **Gabriele Capponi e Mattia Tanzi**, a Parma. Creiamo **siti 
 
 [Apri il sito](https://gabrielecapponi-ux.github.io/space-media-studio/)
 
-La vetrina del **12 novembre 2026** apre con la costruzione dello studio Blender a schermo intero. Il caricamento Blackbox arriva al 100%, poi una breve dissolvenza introduce la hero «La tua idea. Prende forma.». Il manifesto a sinistra e il film UHD a destra condividono il nero; su mobile titolo, descrizione, film e azione seguono un flusso naturale. La goccia rimane completamente libera. L’offerta comunica una prima anteprima del sito in poco tempo, scegliendo insieme stile, navigazione e funzioni, senza promettere scadenze non concordate. “Forma”, “web”, “3D”, simbolo e azioni usano il giallo. Le cinque offerte conservano ancore, demo e brief; Progetti e bandi mantiene la linea sul giallo, tavole progettuali e padiglione esploso senza persone. `index.html` è la homepage e `atelier.html` la variante `noindex, nofollow`. Sorgenti, build locale e pubblicazione rimangono distinti.
+La home attraversa il segno Space e presenta cinque servizi. La scultura, i riflessi e la ghiera sono costruiti in tempo reale con Three.js. La pagina usa lo scorrimento del browser, con una composizione dedicata per il telefono. I film di prodotto sono girati in Blender. `index.html` serve la pagina principale, `atelier.html` la stessa esperienza esclusa dai motori di ricerca.
 
 ## Sviluppo e pubblicazione
 
@@ -19,15 +19,15 @@ npm run preview
 npm run deploy -- --ref <commit-sorgenti-gia-inviato>
 ```
 
-La suite comprende i controlli dell’ingresso, dei media e del percorso dei progetti, oltre ai contratti di asset e pubblicazione. I controlli storici di Launch Room rimangono separati in `npm run test:legacy` e non attestano la homepage attuale.
+La suite controlla il percorso corrente, le regole di consegna, il modulo bandi e la compatibilità dei moduli precedenti. Per la verifica visiva provare lo scorrimento in entrambe le direzioni, l’apertura di un film, le cinque demo, la rotazione dello schermo, i moduli e il movimento ridotto.
 
-La build statica è in `dist/`; `main` conserva i sorgenti e GitHub Pages pubblica `gh-pages`. `scripts/deploy-pages.mjs` sostituisce soltanto le radici Space dichiarate, inclusa `models/`, preservando le altre cartelle e configurazioni del ramo. Il contratto di copia è stato provato in directory temporanee con `mrsmeet/` e `CNAME` conservati, senza pubblicare. Porte configurate: dev 5174, preview 5175; la revisione hero/LUMA è collaudata sulla porta locale 5243, la cui disponibilità va verificata prima di aprirla.
+Vite genera `dist/`. Il ramo `main` conserva i sorgenti e GitHub Pages pubblica `gh-pages`. Lo script di pubblicazione sostituisce solo i percorsi gestiti da Space. Esclude i file AppleDouble e mantiene le altre cartelle, tra cui `mrsmeet/`, e la configurazione del dominio.
 
 ## Percorso e offerta
 
 La [guida della cartella](docs/WORKSPACE.md) distingue file attivi, archivi, memoria locale e siti cliente. `npm run assets:check` verifica gli asset attivi del manifest di consegna; `npm test` comprende anche le verifiche di asset e pubblicazione. `npm run context:backup` conserva una copia verificata della memoria locale. Il deploy usa esclusivamente un commit già presente su `main` remoto, costruito e testato in una cartella temporanea: le modifiche locali non entrano nel rilascio.
 
-Cinque miniature collegano direttamente ai servizi. Ogni capitolo mantiene un titolo esplicito, una frase e una riga di formati; le immagini mostrano concept non commissionati, senza presentarli come clienti o risultati reali.
+Il menu Servizi e la barra dei capitoli portano direttamente alle cinque sezioni. I prodotti e le attività nelle demo sono esempi realizzati dallo studio.
 
 | Servizio | Esempio visivo | Metodo |
 | --- | --- | --- |
@@ -37,53 +37,33 @@ Cinque miniature collegano direttamente ai servizi. Ogni capitolo mantiene un ti
 | Social e campagne | SHIFT PHASE 01 in verticale, quadrato e banner | Artwork della campagna ricavati dallo stesso modello 3D usato nello shop |
 | Progetti e bandi | Idea, scrittura insieme, candidatura e progetto possibile | Percorso SVG, disegno Space e tavole Higgsfield, linea sul giallo e camera animata |
 
-Le anteprime dei cinque concept usano derivati WebP larghi 480 px, per 62.146 byte complessivi, prodotti con `python3 scripts/export-demo-previews.py`. Le fotografie e i film precedenti restano recuperabili nello storico Git; i nuovi film conservano nomi versionati per ogni produzione, senza sovrascrivere lo storico. `src/cinematic-polish.css` compatta distanze e gerarchie mantenendo il fotogramma completo.
+Le miniature WebP sono derivate dalle immagini dei progetti. La pagina usa i film locali elencati in `config/agency-assets.json`.
 
 Le cinque demo web sono **PHASE 01**, **CACAO ATELIER**, **LUMA**, **BASILICO** e **OLTRE**. Le chiavi degli indirizzi precedenti sono mantenute per compatibilità. Il percorso è `public/showcase/index.html?scene=shift|vela|nude|basilico|oltre`; `nova` è un alias di `nude`. Carrello, prenotazioni e moduli sono dimostrativi e locali, senza pagamenti o invii esterni.
 
-I cinque box “Descrivi la tua idea” preparano bozze WhatsApp: il visitatore decide se inviarle. L’offerta bandi comprende opportunità UE, nazionali, regionali, provinciali, private, di fondazioni e banche. Requisiti, ammissibilità ed esito sono da verificare per ogni candidatura: il percorso illustrato non promette un finanziamento.
+Ogni servizio propone una domanda specifica. Il modulo prepara una bozza per WhatsApp che il visitatore controlla prima di inviarla.
 
 **Space Media Studio — Stradello Conrad Marca Relli 1, Parma. +39 347 962 3498.**
 
-## Intro, film e controlli
+## Movimento e riproduzione
 
-Su mobile il menu nativo collega direttamente tutti i servizi e i contatti. `src/mobile-navigation.js` lo chiude quando lo scroll porta il pannello interamente fuori schermo, quando il breakpoint lo nasconde e lasciando la pagina: un menu invisibile non deve sospendere i film. Lo scroll automatico di Safari verso un link ancora visibile non chiude il pannello. Escape restituisce il focus; i collegamenti mantengono lo scroll nativo e portano il focus alla destinazione. `src/mobile-polish.css` riserva una riga ai trasporti della hero e colloca le azioni dei film sotto l’immagine, con etichette visibili. Testi di supporto e moduli sono più leggibili, i pulsanti dei brief occupano la larghezza disponibile e lo stato dello showreel ha spazio stabile per tutte le didascalie. Questi adattamenti non riducono il fotogramma o la qualità degli MP4.
-
-Il caricamento occupa lo schermo su desktop e mobile e precede la pagina a ogni nuova navigazione, anche arrivando da un’ancora o ricaricando dopo lo scroll. L’eventuale ancora si apre dopo l’ingresso. Il contatore descrive la preparazione e la costruzione dello studio, termina a 100% e lascia un breve momento di lettura prima della transizione. “Entra subito” ed Escape consentono di saltarlo. Errori e timeout rilasciano sempre la pagina. Movimento ridotto e risparmio dati usano il percorso statico.
-
-L’ingresso Blackbox riproduce su tutti i dispositivi una nuova costruzione Blender di 4,8 secondi: il simbolo Space è una scultura tridimensionale vicina alla camera, poi emergono architettura scura, postazioni e attrezzatura. Il desktop usa QHD 2560×1440/60, il touch orizzontale HD 1920×1080/60 e il portrait un film nativo 1080×1920/30 con camera dedicata. I primi fotogrammi reali diventano i poster; il profilo viene fissato all’apertura e non cambia durante la costruzione. `src/studio-cinema.css` mantiene leggibili brand, percentuale e pulsante sopra il film.
-
-Se l’autoplay viene bloccato o il film non è disponibile, il controller carica `studio-blackbox-20261112.glb`: diciannove gruppi reali si assemblano con la stessa traiettoria, usando l’illuminazione PBR del browser. Il monitor live ricava i testi dalla hero. Il film Blender usa invece le fotografie originali dell’acqua e di LUMA incorporate nei monitor. I due percorsi terminano con lo studio costruito e il primo fotogramma dell’acqua decodificato: solo allora compare il 100%, mantenuto per 420 ms prima della dissolvenza di 220 ms. Non viene aggiunto un secondo zoom dopo il 100%. Se falliscono sia film sia modello, la pagina viene liberata senza una percentuale finale fittizia. L’acqua resta ferma fino alla conclusione; se Safari ne vieta l’autoplay, “Avvia la caduta” consente un avvio esplicito.
-
-La goccia di Film Composite parte dal fotogramma zero. La hero conserva il rapporto fotografico completo 16:9 su desktop e 4:5 in verticale, con titolo fuori dal film e comandi sotto. Il desktop usa il master nativo 3840×2160 a 24 fps anche in finestre più piccole, il portrait un taglio 1080×1350 dallo stesso negativo UHD, il touch in orizzontale il Full HD. La cadenza è quella della ripresa originale, senza interpolazione. L’impatto al frame 25 (1,04 s) distende un sottile segno sotto “forma”, senza modificare l’impaginazione. “Rivedi la caduta” riavvia film e accento; il movimento ridotto disattiva il segno. Il monitor dello studio ricava parole, righe e colori dal DOM della nuova hero, senza duplicare i testi.
-
-I film CACAO e campagne usano `cacao-cinema-20261112-*` e `campaign-cinema-20261112-*`: due sequenze di otto secondi renderizzate fotogramma per fotogramma da geometria Blender Cycles. Il cofanetto si apre sulla cerniera, sei tavolette si sollevano con movimenti sfalsati e la camera entra nel dettaglio. SHIFT PHASE 01 è un prodotto fisico animato davanti a tre pannelli tridimensionali: jog wheel e pad si muovono, i formati della campagna si aprono e si ricompongono. I lati e i dorsi sono grafite, senza cornici avorio. Ogni film conserva un loop continuo e una regia portrait dedicata 1080×1350/30; desktop QHD 2560×1440/60, HD 1920×1080/60 e compact 1280×720/30. Nessuna interpolazione o upscale; il portrait contiene 2,25 volte i pixel dei precedenti 720×900.
-
-LUMA rimane `luma-mechanics-20261112-*`, dieci secondi: corpo, tre gruppi ottici, nove lamelle indipendenti, tre selettori e scatto animati nella geometria. Mantiene QHD 60, HD 60, compact 30 e portrait 1080×1350/30. Web conserva `cinematic-web-20261110-*`, con catture a densità doppia delle cinque demo su superfici prospettiche. Solo la ripresa fotografica dell’acqua è UHD; i nuovi film 3D non sono dichiarati 4K.
-
-La selezione adattiva dei servizi resta QHD sopra 12 Mbit/s, Full HD fra 6 e 12 e compact sotto 6, usando la rete osservata quando disponibile. Le risoluzioni e la codifica dei livelli esistenti non sono ridotte. Ricette e manifest in `scripts/{studio,cacao,campaign}-cinema-20261112/`, master e ricevute private nelle cartelle corrispondenti di `outputs/`. `ASSET-TRILOGY-CINEMA-20261112.json` registra gli asset installati; `ASSET-LUMA-MECHANICS-20261112.json` conserva la produzione precedente. I poster storici ancora usati dalle demo restano nel manifest attivo.
-
-`src/atelier-cinema.js` prepara i film vicino al viewport, aspetta il primo fotogramma decodificato per l’avvio automatico e gestisce le richieste `play()` interrotte. Ogni nuovo ingresso in vista e ogni nuovo passaggio del mouse fa ripartire il film da zero. La pausa resta attiva nella visita corrente, anche aprendo il menu o cambiando scheda. Un ritorno alla sezione o al film avvia una nuova visita. Il puntatore dà priorità al film desiderato quando due capitoli sono visibili. Il controller mantiene un solo film dei quattro servizi video in riproduzione e conserva `muted`/`playsinline`. Su telefono prepara in anticipo un solo film non ancora visto entro 320 px dal viewport, mantenendo identici gli MP4. Un cambio orientamento può sostituire il file preparato prima della prima riproduzione; un film già avviato conserva la propria sorgente. I controlli vengono riscritti soltanto quando cambia il loro stato e i resize della sola altezza non riassegnano il poster della hero. La goccia segue la stessa regola di rientro. I quattro poster HTML responsivi restano visibili fino al primo frame decodificato. Senza JavaScript sono utilizzabili poster, ancore e brief; il player manuale non è attivo. Con JavaScript e movimento ridotto o risparmio dati, i poster rimangono visibili e il film parte soltanto su comando manuale. Menu, ingresso, pagina nascosta e vista cinema sospendono i player della pagina.
-
-“Progetti e bandi” usa `src/funding-journey.js` come master delle geometrie e del movimento. In 22 secondi la linea costruisce lampadina e filamento, una tavola progettuale con compasso, un dossier di candidatura e un padiglione esploso in prospettiva, poi riunisce le quattro fasi e ritorna all’idea. I raccordi anticipano il disegno successivo; titoli e comandi hanno spazio protetto anche in verticale. Si aggiornano soltanto i tratti e le inquadrature che stanno cambiando. `node scripts/export-funding-journey.mjs` rigenera i due poster SVG dallo stesso master e salva un manifest locale con gli hash. Il percorso riparte tornando in vista o entrando con il mouse, con comandi pausa e replay. Menu, cinema e scheda nascosta sospendono il disegno. Movimento ridotto e risparmio dati mostrano subito l’illustrazione completa, con avvio manuale disponibile. Non si scarica un MP4 dei bandi.
-
-Il comando “In primo piano” apre il film dal punto corrente con controlli nativi, Escape e restituzione del focus. Il dialog conserva il rapporto 16:9 o 4:5 anche con poca altezza disponibile. Chiusura, resize, nuove preferenze e pagina nascosta annullano l’animazione; alla chiusura si libera il decoder. La ripresa rispetta la pausa manuale. Il menu mobile si chiude anche con Escape, clic esterno o uscita del focus. Testi, demo e navigazione rimangono HTML su scroll nativo.
-
-Nelle finestre desktop larghe almeno 1100 px e alte almeno 700 px, apertura, fotogramma intero e comandi usano `100svh`. Il film resta in proporzione, centrato; su portrait, finestre basse e zoom si conserva lo scorrimento naturale. Su telefono in orizzontale testo e film si affiancano, così l’acqua è visibile già nella prima schermata. Note e indici dei servizi hanno caratteri di almeno 11 px e contrasto rinforzato; la didascalia dei bandi ha un fondo giallo che protegge le lettere durante il passaggio della linea.
-
-Gli errori media prevalgono sullo stato nativo di pausa: WebKit può lasciare `paused=false` anche dopo un download fallito. Il player viene fermato, il comando diventa “Riprova” e un solo clic/tocco ricarica il film. La promessa di riproduzione e le regole di pausa restano gestite dal controller. Il confronto prima/dopo e le prove del 9 novembre sono conservati localmente in `outputs/premium-20261109/`.
+- `src/regia.js` coordina scene, scorrimento, indice, contatti e finestre di dialogo. `src/regia.css` adatta il layout al formato e lascia leggibile il documento con JavaScript disattivato.
+- La breve costruzione dello studio compare al primo ingresso della sessione e si può saltare. Ancore dirette, movimento ridotto e risparmio dati portano al contenuto. Se la riproduzione è bloccata viene sbloccata la navigazione.
+- `src/space-optic.js` carica Three.js separatamente. La geometria ha cinque strati e un foro passante. Con WebGL 2 indisponibile rimane il segno vettoriale.
+- `src/space-motion.js` descrive apertura, chiusura e passaggio fra capitoli. La posizione sul documento è la sorgente del movimento. Il comando Pausa ferma i film e il 3D.
+- `src/space-media.js` sceglie i file per orientamento e connessione. Riproduce un solo film alla volta. Se il browser rifiuta l’avvio automatico compare «Avvia il film». I formati touch riducono la quantità di dati trasferiti. Il percorso bandi continua a usare `src/funding-journey.js`.
 
 ## OSKEN e provenienza
 
-[OSKEN 1.0.0](https://horizonx.so/explore/osken) è stato acquisito il 5 novembre con approvazione dell’utente tramite la Premium Library HorizonX. Ricevuta e licenza sono in `outputs/horizon-osken-20261105/ACQUISITION.json`; `ADAPTATION.md` descrive il port. `src/atelier-osken-motion.js/.css` applicano ora una variazione di opacità da 0,88 a 1 in 420 ms. La superficie resta aderente alla cornice, senza inclinazione, spostamento o riduzione che espongano i bordi. Il passaggio del mouse riavvia il film tramite il controller Space, senza una seconda animazione della superficie. Alla fine si rilascia il layer temporaneo. `src/cinema-viewer.js/.css` adattano l’espansione all’apertura esplicita di 460 ms. Comandi e rettangoli misurati restano stabili; mobile, finestre basse, movimento ridotto e SaveData non ricevono moto decorativo.
+[OSKEN 1.0.0](https://horizonx.so/explore/osken) è stato acquisito il 5 novembre con approvazione dell’utente tramite la Premium Library HorizonX. Ricevuta e licenza sono in `outputs/horizon-osken-20261105/ACQUISITION.json`; `ADAPTATION.md` descrive il port.
 
-La pila di articoli da 600 vh e lo slideshow OSKEN non sono trasferiti. Nessuna immagine, font, marchio o dipendenza React/Motion/Lenis del template è importata. Il codice originale acquisito rimane privato ed escluso dalla build. Halvane AR, Cyber Jackets e CoverFlow rimangono reference non acquisite. Le correzioni dell’autoplay appartengono al controller Space.
+La versione attiva reinterpreta l’espansione OSKEN nel controller `full()` di `src/regia.js`. Misura le due inquadrature e sposta la stessa superficie in 360 ms su telefono o 460 ms su desktop, mantenendo la posizione del film. Le opere, il codice privato, le credenziali e i font del template restano fuori dalla distribuzione.
 
-[ASSET-SOURCES.md](./ASSET-SOURCES.md) documenta le fonti. In `outputs/flagship-20261106/` si trovano i master del 6 novembre, le ricette di produzione, i provini e i risultati dei controlli. Per la sorgente fotografica dell’acqua consultare [ASSET-WATER.md](./ASSET-WATER.md).
+[ASSET-SOURCES.md](./ASSET-SOURCES.md) documenta la produzione dei materiali.
 
-## Bandi: avvio anticipato e riproduzione continua
+---
 
-Il percorso finale parte appena entra la sezione “Progetti e bandi”, dal titolo, a velocità 1,5× (ciclo da 22 a circa 14,7 secondi). Scorrere oltre la scena o tornarci non ferma né riavvolge l’animazione; anche il passaggio del contenuto sotto il puntatore lascia proseguire la sequenza. Pausa e replay restano espliciti. Menu, scheda nascosta e preferenze di movimento ridotto conservano i comportamenti accessibili. Grafica vettoriale, asset e risoluzione invariati. Verifiche mirate e pubblicazione: `outputs/funding-flow-20261112/`.
+Le verifiche successive sono l’archivio delle edizioni precedenti.
 
 ## Verifiche della trilogia cinema del 12 novembre
 

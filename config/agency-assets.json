@@ -5,52 +5,19 @@
     "index.html",
     "atelier.html"
   ],
-  "dynamicReferences": [
-    {
-      "source": "src/atelier.js",
-      "expression": "images/director-water-${portrait.matches ? 'mobile' : 'desktop'}.webp",
-      "files": [
-        "images/director-water-mobile.webp",
-        "images/director-water-desktop.webp"
-      ]
-    },
-    {
-      "source": "src/atelier.js",
-      "expression": "films/flagship-water-${profile}.mp4",
-      "files": [
-        "films/flagship-water-desktop.mp4",
-        "films/flagship-water-hd.mp4",
-        "films/flagship-water-mobile.mp4"
-      ]
-    },
-    {
-      "source": "src/atelier-mobile-entry.js",
-      "expression": "images/studio-cinema-20261112-${posterProfile}.webp",
-      "files": [
-        "images/studio-cinema-20261112-desktop.webp",
-        "images/studio-cinema-20261112-portrait.webp"
-      ]
-    },
-    {
-      "source": "src/atelier-mobile-entry.js",
-      "expression": "films/studio-cinema-20261112-${selectedProfile}.mp4",
-      "files": [
-        "films/studio-cinema-20261112-desktop.mp4",
-        "films/studio-cinema-20261112-hd.mp4",
-        "films/studio-cinema-20261112-portrait.mp4"
-      ]
-    }
-  ],
+  "dynamicReferences": [],
   "files": [
     "favicon.svg",
     "films/cacao-cinema-20261112-compact.mp4",
     "films/cacao-cinema-20261112-desktop.mp4",
     "films/cacao-cinema-20261112-hd.mp4",
     "films/cacao-cinema-20261112-portrait.mp4",
+    "films/cacao-cinema-touch.mp4",
     "films/campaign-cinema-20261112-compact.mp4",
     "films/campaign-cinema-20261112-desktop.mp4",
     "films/campaign-cinema-20261112-hd.mp4",
     "films/campaign-cinema-20261112-portrait.mp4",
+    "films/campaign-cinema-touch.mp4",
     "films/cinematic-web-20261110-compact.mp4",
     "films/cinematic-web-20261110-hd.mp4",
     "films/cinematic-web-20261110-mobile.mp4",
@@ -63,9 +30,9 @@
     "films/luma-mechanics-20261112-desktop.mp4",
     "films/luma-mechanics-20261112-hd.mp4",
     "films/luma-mechanics-20261112-portrait.mp4",
-    "films/studio-cinema-20261112-desktop.mp4",
-    "films/studio-cinema-20261112-hd.mp4",
-    "films/studio-cinema-20261112-portrait.mp4",
+    "films/luma-mechanics-touch.mp4",
+    "films/space-opening-hd.mp4",
+    "films/space-opening-portrait.mp4",
     "fonts/DMMono-OFL.txt",
     "fonts/DMMono-Regular.ttf",
     "fonts/SpaceGrotesk-OFL.txt",
@@ -99,8 +66,6 @@
     "images/studio-cinema-20261112-desktop.webp",
     "images/studio-cinema-20261112-portrait.webp",
     "licenses/three-MIT.txt",
-    "models/studio-blackbox-20261112.glb",
-    "models/studio-space-20261105.glb",
     "showcase/index.html",
     "showcase/oltre/orbit.webp",
     "showcase/phase-01/detail.webp",

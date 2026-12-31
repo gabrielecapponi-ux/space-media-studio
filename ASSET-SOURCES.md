@@ -1,5 +1,12 @@
 # Provenienza dei materiali — Space Media Studio
 
+## Attraverso il segno
+
+La nuova geometria in `src/space-optic.js` deriva dal simbolo dello studio. Superfici, incisioni, riflessi e ghiera sono procedurali. L’ingrandimento dei video reinterpreta il movimento di OSKEN già acquisito. I film e i materiali visivi rimangono quelli dello studio.
+
+- `space-opening-hd.mp4` e `space-opening-portrait.mp4` sono due montaggi brevi dei master dello studio del 12 novembre. Durano circa 2,2 secondi, senza audio, a 30 fotogrammi al secondo, in 1440 × 810 e 720 × 1280.
+- `luma-mechanics-touch.mp4`, `cacao-cinema-touch.mp4` e `campaign-cinema-touch.mp4` sono conversioni H.264 in 720 × 900 a 30 fotogrammi al secondo dei rispettivi film verticali del 12 novembre. Il contenitore MP4 porta i metadati in testa per l’avvio progressivo.
+
 ## Blackbox, CACAO e campagne — 12 novembre 2026
 
 La nuova apertura riutilizza il master originale dello studio e aggiunge una scultura Space con foro reale, struttura luminosa in titanio, monitor audio, console rotativa e campioni di materiale. Architettura, finiture, fondale continuo, illuminazione e camera sono rifatti in nero, bianco e giallo. Non sono acquisiti nuovi modelli, HDR o film generativi. L’acqua e LUMA sui monitor sono immagini originali già documentate, incorporate nei master. Il GLB contiene geometria e metadati di diciannove gruppi; il runtime Three.js riproduce la costruzione se il film non può avviarsi.

@@ -1,373 +1,261 @@
 <!doctype html>
 <html lang="it">
-  <head>
-    <meta charset="UTF-8" />
+<head>
+    <meta name="robots" content="noindex,nofollow">
+    <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="robots" content="noindex, nofollow" />
-    <style>html.entry-boot{overflow:hidden}html.entry-boot::before{content:'';position:fixed;inset:0;z-index:999;background:#050706}</style>
-    <script>
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
-        document.documentElement.classList.add('entry-boot');
-        window.__spaceEntryHash = location.hash;
-        if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
-        window.__spaceRestoreEntryHash = () => {
-          if (!window.__spaceEntryHash) return;
-          history.replaceState(history.state, '', location.pathname + location.search + window.__spaceEntryHash);
-          window.__spaceEntryHash = '';
-        };
-        window.__spaceEntryWatchdog = setTimeout(() => {
-          document.documentElement.classList.remove('entry-boot');
-          window.__spaceRestoreEntryHash();
-          try { document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ behavior: 'instant' }); } catch {}
-        }, 12000);
-      }
-    </script>
     <meta name="theme-color" content="#101110" />
-    <title>Space Media Studio — Anteprima Atelier</title>
-    <meta name="description" content="Brand identity, siti web, motion design e campagne. Un’anteprima della nuova direzione Space Media Studio, Parma." />
+    <title>Space Media Studio — Siti web, e-commerce, loghi e video.</title>
+    <meta name="description" content="Creiamo siti web, e-commerce, loghi, video e campagne per la tua attività. Space Media Studio, Parma. Progetti e bandi per aziende, APS e ASD." />
+    <link rel="canonical" href="https://gabrielecapponi-ux.github.io/space-media-studio/" />
+    <meta property="og:title" content="Space Media Studio — Siti, loghi, video e 3D." />
+    <meta property="og:description" content="Siti web, e-commerce, loghi, video e campagne. Progetti e bandi per aziende, APS e ASD. Parma." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:url" content="https://gabrielecapponi-ux.github.io/space-media-studio/" />
+    <meta property="og:image" content="https://gabrielecapponi-ux.github.io/space-media-studio/images/director-water-desktop.jpg" />
+    <meta property="og:image:width" content="3840" />
+    <meta property="og:image:height" content="2160" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" href="/fonts/SpaceGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" as="image" href="/images/studio-cinema-20261112-portrait.webp" media="(prefers-reduced-motion: no-preference) and (max-width: 1024px) and (orientation: portrait)" fetchpriority="high" />
-    <link rel="preload" as="image" href="/images/studio-cinema-20261112-desktop.webp" media="(prefers-reduced-motion: no-preference) and ((min-width: 1025px) or (orientation: landscape))" fetchpriority="high" />
-    <link rel="stylesheet" href="/src/atelier.css" />
-    <link rel="stylesheet" href="/src/flagship.css" />
-  </head>
-  <body class="flagship-site">
-    <a class="atelier-skip" href="#main">Vai al contenuto</a>
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"ProfessionalService","name":"Space Media Studio","url":"https://gabrielecapponi-ux.github.io/space-media-studio/","description":"Studio creativo a Parma. Loghi, branding, siti web, motion design, animazioni 3D, campagne e sviluppo di progetti e candidature a bandi per aziende, APS e ASD.","telephone":"+393479623498","address":{"@type":"PostalAddress","streetAddress":"Stradello Conrad Marca Relli 1","addressLocality":"Parma","addressCountry":"IT"},"founder":[{"@type":"Person","name":"Gabriele Capponi"},{"@type":"Person","name":"Mattia Tanzi"}]}
+    </script>
+    <link rel="stylesheet" href="/src/regia.css">
+    <script>
+      try {
+        if (!location.hash && !sessionStorage.getItem('space-v2') && !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
+          document.documentElement.classList.add('starting')
+          setTimeout(() => document.documentElement.classList.remove('starting'), 5800)
+        }
+      } catch {}
+    </script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="space" viewBox="0 0 48 48"><path d="M24 1 30.5 17.5 47 24 30.5 30.5 24 47 17.5 30.5 1 24 17.5 17.5ZM29.5 24a5.5 5.5 0 1 0-11 0 5.5 5.5 0 1 0 11 0" fill-rule="evenodd" fill="currentColor"/></symbol>
+<symbol id="frame" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11V6h6m14 0h6v5m0 10v5h-6M9 26H3v-5"/><circle cx="16" cy="16" r="5.5"/></g></symbol>
+</defs></svg>
+<div id="studio" hidden>
+<video id="entry" muted playsinline preload="none"></video>
+<div class="entryRow"><span>Space Media Studio</span><output id="pct">0%</output><button type="button" id="skip">Salta intro</button></div><i id="loadLine"></i>
+</div>
 
-    <header class="atelier-header" id="top">
-      <a class="atelier-brand" href="#top" aria-label="Space Media Studio, inizio" translate="no">
-        <svg class="atelier-symbol" viewBox="0 0 48 48" aria-hidden="true">
-          <path d="M24 2 30 18 46 24 30 30 24 46 18 30 2 24 18 18Z" fill="currentColor" />
-          <circle cx="24" cy="24" r="5.5" fill="var(--atelier-header-bg, #101110)" />
-        </svg>
-        <span>space<small>media studio</small></span>
-      </a>
-
-      <nav class="atelier-nav" aria-label="Navigazione principale">
-        <a href="#services">Servizi</a>
-        <a href="#funding">Progetti &amp; bandi</a>
-      </nav>
-
-      <div class="atelier-header-actions">
-        <a class="atelier-contact-link" href="#contact">Parliamone <span aria-hidden="true">↗</span></a>
-        <details class="atelier-mobile-menu">
-          <summary aria-controls="atelier-mobile-navigation"><span>Menu</span><span aria-hidden="true">+</span></summary>
-          <nav id="atelier-mobile-navigation" aria-label="Navigazione mobile">
-            <a href="#services">Tutti i servizi <span aria-hidden="true">↗</span></a>
-            <a href="#web">Siti web <span aria-hidden="true">↗</span></a>
-            <a href="#brand">Loghi e identità <span aria-hidden="true">↗</span></a>
-            <a href="#motion">Video e 3D <span aria-hidden="true">↗</span></a>
-            <a href="#campaign">Social e campagne <span aria-hidden="true">↗</span></a>
-            <a href="#funding">Progetti &amp; bandi <span aria-hidden="true">↗</span></a>
-            <a href="#contact">Parliamone <span aria-hidden="true">↗</span></a>
-          </nav>
-        </details>
-      </div>
-    </header>
-
-    <main id="main" tabindex="-1">
-      <section class="atelier-hero flagship-hero cinema-hero" aria-labelledby="atelier-title">
-        <div class="flagship-masthead">
-          <p class="atelier-eyebrow flagship-location">Studio creativo indipendente · Parma</p>
-        </div>
-        <div class="cinema-hero-story">
-          <h1 id="atelier-title"><span>La tua idea.</span> <span>Prende <em class="space-accent">forma.</em></span></h1>
-          <p class="cinema-hero-description">Ti mostriamo un’anteprima del tuo nuovo sito in poco tempo. Scegliamo insieme come deve apparire e cosa deve fare.</p>
-        </div>
-        <div class="flagship-water-stage" role="group" aria-label="Una goccia cade sull’acqua. All’impatto si forma una corona, poi dalla superficie risale una colonna sottile.">
-          <picture class="flagship-water-poster">
+<a class="skip" href="#services">Vai ai servizi</a>
+<header>
+ <a href="#top" class="signature" aria-label="Space Media Studio, inizio"><svg aria-hidden="true"><use href="#space"/></svg><span>space<small>media studio</small></span></a>
+ <span class="place mono">Parma, Italia</span>
+ <div class="toplinks"><a href="#services" class="indexlink">Servizi</a><a href="#contact" class="call">Contatti</a></div>
+</header>
+<div id="object" aria-hidden="true"><div class="glow"></div><svg id="still" viewBox="0 0 48 48"><use href="#space"/></svg><canvas id="sign"></canvas></div>
+<main>
+<section id="top" aria-labelledby="agency">
+  <div class="text">
+    <h1 id="agency">Space <br>Media <br>Studio<span>.</span></h1>
+    <p>Siamo Gabriele e Mattia. A Parma disegniamo marchi, costruiamo siti e raccontiamo i prodotti in 3D.</p>
+    <div class="choices"><a class="action next" href="#web"><i aria-hidden="true"></i>Guarda i servizi</a><a class="action" href="#atelier-idea-web">Parliamo del tuo sito</a></div>
+  </div>
+</section>
+<div id="ripple" hidden>
+ <picture class="flagship-water-poster">
             <source media="(max-width: 1024px) and (orientation: portrait)" srcset="/images/director-water-mobile.webp" />
-            <img src="/images/director-water-desktop.webp" alt="" fetchpriority="high" width="3840" height="2160" />
+            <img src="/images/director-water-desktop.webp" alt="" loading="lazy" decoding="async" width="3840" height="2160" />
           </picture>
           <video id="atelier-film" class="atelier-film" muted playsinline loop preload="none"></video>
-          <button type="button" class="flagship-water-start" data-water-start aria-controls="atelier-film" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5 13 8 4 13.5Z" fill="currentColor"/></svg>Avvia la caduta</button>
-        </div>
-        <div class="cinema-hero-actions">
-          <a class="cinema-hero-cta" href="#atelier-idea-web">Partiamo dalla tua idea <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="flagship-baseline">
-          <p class="atelier-hero-promise">Brand. <span class="space-accent">Web.</span> Motion.</p>
-          <div class="flagship-film-controls">
-            <button type="button" id="atelier-film-toggle" class="flagship-transport" aria-controls="atelier-film" aria-label="Riproduci il film" aria-pressed="false" hidden>
-              <span data-film-symbol aria-hidden="true">▷</span><span data-film-label>Riproduci</span>
-            </button>
-            <button type="button" id="atelier-film-replay" class="flagship-transport" aria-controls="atelier-film" hidden>
-              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 8a6.5 6.5 0 1 1 .7 6M4 3.5V8h4.5"/></svg>Rivedi la caduta
-            </button>
-          </div>
-          <a class="atelier-scroll-link" href="#concepts">Esplora le possibilità <span aria-hidden="true">↓</span></a>
-        </div>
-      </section>
 
-      <section class="atelier-concepts" id="concepts" aria-labelledby="concepts-title">
-        <div class="atelier-section-heading">
-          <p class="atelier-eyebrow">Un’idea. Tutte le sue possibilità.</p>
-          <h2 id="concepts-title">Cosa realizziamo.</h2>
-        </div>
-
-        <nav class="atelier-service-index" id="services" aria-label="I cinque servizi dello studio">
-          <a href="#web">
-            <span class="atelier-service-thumb atelier-service-thumb--web" aria-hidden="true"><img src="/images/cinematic-web-20261110-thumb.webp" width="320" height="180" alt="" loading="lazy" decoding="async" fetchpriority="low" /></span>
-            <span class="atelier-service-caption"><span class="atelier-service-key">01</span><strong>Siti web</strong><span class="atelier-service-arrow" aria-hidden="true">↓</span></span>
-          </a>
-          <a href="#brand">
-            <span class="atelier-service-thumb atelier-service-thumb--brand" aria-hidden="true"><img src="/images/cacao-cinema-20261112-thumb.webp" width="320" height="180" alt="" loading="lazy" decoding="async" fetchpriority="low" /></span>
-            <span class="atelier-service-caption"><span class="atelier-service-key">02</span><strong>Loghi e identità</strong><span class="atelier-service-arrow" aria-hidden="true">↓</span></span>
-          </a>
-          <a href="#motion">
-            <span class="atelier-service-thumb atelier-service-thumb--motion" aria-hidden="true"><img src="/images/luma-mechanics-20261112-thumb.webp" width="320" height="180" alt="" loading="lazy" decoding="async" fetchpriority="low" /></span>
-            <span class="atelier-service-caption"><span class="atelier-service-key">03</span><strong>Video e 3D</strong><span class="atelier-service-arrow" aria-hidden="true">↓</span></span>
-          </a>
-          <a href="#campaign">
-            <span class="atelier-service-thumb atelier-service-thumb--campaign" aria-hidden="true"><img src="/images/campaign-cinema-20261112-thumb.webp" width="320" height="180" alt="" loading="lazy" decoding="async" fetchpriority="low" /></span>
-            <span class="atelier-service-caption"><span class="atelier-service-key">04</span><strong>Social e campagne</strong><span class="atelier-service-arrow" aria-hidden="true">↓</span></span>
-          </a>
-          <a href="#funding">
-            <span class="atelier-service-thumb atelier-service-thumb--funding" aria-hidden="true"><img src="/images/funding-journey.svg" width="320" height="180" alt="" loading="lazy" decoding="async" fetchpriority="low" /></span>
-            <span class="atelier-service-caption"><span class="atelier-service-key">05</span><strong>Progetti e bandi</strong><span class="atelier-service-arrow" aria-hidden="true">↓</span></span>
-          </a>
-        </nav>
-        <p class="atelier-demo-note">Esempi originali di ciò che possiamo creare. Concept non commissionati.</p>
-
-        <div class="atelier-concept-grid">
-          <article id="web" class="atelier-concept atelier-concept-web atelier-case-chapter" aria-labelledby="web-title">
-            <div class="atelier-concept-caption atelier-web-offer">
-              <div class="atelier-concept-heading">
-                <p class="atelier-eyebrow">01 / Digitale</p>
-                <h3 id="web-title">Siti <span class="space-accent">web</span> &amp;<br />e-commerce.</h3>
-              </div>
-              <div class="atelier-concept-description">
-                <p>Un’anteprima da vedere presto. Una direzione da scegliere insieme.</p>
-                <p class="atelier-web-preview">Partiamo dalla tua idea e ti mostriamo una prima proposta. Poi scegliamo insieme stile, navigazione e funzioni: dalla vetrina al negozio online, fino a prenotazioni ed esperienze 3D.</p>
-                <p class="atelier-deliverables">Vendita online · Prenotazioni · Esperienze 3D</p>
-              </div>
-            </div>
-            <figure class="atelier-concept-visual atelier-service-film atelier-web-reel atelier-media-stage" data-service-film="web">
-              <div class="atelier-film-surface">
+ <button type="button" id="atelier-film-replay" aria-controls="atelier-film">Rivedi la caduta</button>
+</div>
+<section id="web" class="project" aria-labelledby="web-title">
+  <figure data-service-film="web">
+    <div class="atelier-film-surface">
                 <picture class="atelier-film-poster" aria-hidden="true">
                   <source media="(max-width: 760px) and (orientation: portrait)" srcset="/images/cinematic-web-20261110-mobile.webp" />
                   <img src="/images/cinematic-web-20261110.webp" width="2560" height="1440" alt="" loading="lazy" decoding="async" fetchpriority="low" />
                 </picture>
                 <video id="atelier-web-video" data-atelier-media data-media-label="lo showreel dei siti web" muted playsinline loop preload="none" data-src-desktop="./films/cinematic-web-20261110.mp4" data-src-hd="./films/cinematic-web-20261110-hd.mp4" data-src-compact="./films/cinematic-web-20261110-compact.mp4" data-src-mobile="./films/cinematic-web-20261110-mobile.mp4" data-poster-desktop="./images/cinematic-web-20261110.webp" data-poster-mobile="./images/cinematic-web-20261110-mobile.webp" width="2560" height="1440" aria-label="Cinque siti dimostrativi: PHASE 01, CACAO ATELIER, LUMA studio, BASILICO e OLTRE eventi e cultura"></video>
               </div>
-              <figcaption class="atelier-reel-caption">Cinque direzioni web originali: strumenti musicali, cioccolato, fotografia, ristorazione e cultura.</figcaption>
-              <button type="button" class="atelier-case-film-toggle" data-media-toggle aria-controls="atelier-web-video" aria-label="Riproduci lo showreel dei siti web" aria-pressed="false" hidden><span data-media-symbol aria-hidden="true">▷</span><span data-media-label>Riproduci</span></button>
-            </figure>
-            <div class="atelier-reel-explore">
-              <div class="atelier-reel-status"><p><span class="atelier-reel-dot" aria-hidden="true"></span><span data-reel-label>E-commerce / Strumenti musicali</span></p><span>Apri una demo <span aria-hidden="true">↗</span></span></div>
-              <nav class="atelier-reel-types" aria-label="Apri gli esempi di siti web">
-                <a href="./showcase/index.html?scene=shift" data-reel-scene="shift" data-reel-title="E-commerce / Strumenti musicali" aria-current="true" target="_blank" rel="noopener noreferrer"><img class="atelier-demo-preview" src="/images/demo-preview-shift.webp" width="480" height="320" alt="" loading="lazy" decoding="async" fetchpriority="low" /><span aria-hidden="true">01</span><strong>PHASE 01<small class="atelier-demo-category">E-commerce</small></strong><span aria-hidden="true">↗</span></a>
-                <a href="./showcase/index.html?scene=vela" data-reel-scene="vela" data-reel-title="CACAO / Cioccolato e regali" target="_blank" rel="noopener noreferrer"><img class="atelier-demo-preview" src="/images/demo-preview-cacao.webp" width="480" height="320" alt="" loading="lazy" decoding="async" fetchpriority="low" /><span aria-hidden="true">02</span><strong>CACAO<small class="atelier-demo-category">Cioccolato</small></strong><span aria-hidden="true">↗</span></a>
-                <a href="./showcase/index.html?scene=nude" data-reel-scene="nude" data-reel-title="LUMA / Fotografia e contenuti" target="_blank" rel="noopener noreferrer"><img class="atelier-demo-preview" src="/images/demo-preview-luma.webp" width="480" height="320" alt="" loading="lazy" decoding="async" fetchpriority="low" /><span aria-hidden="true">03</span><strong>LUMA<small class="atelier-demo-category">Studio foto</small></strong><span aria-hidden="true">↗</span></a>
-                <a href="./showcase/index.html?scene=basilico" data-reel-scene="basilico" data-reel-title="BASILICO / Ristorazione e prenotazioni" target="_blank" rel="noopener noreferrer"><img class="atelier-demo-preview" src="/images/demo-preview-basilico.webp" width="480" height="320" alt="" loading="lazy" decoding="async" fetchpriority="low" /><span aria-hidden="true">04</span><strong>BASILICO<small class="atelier-demo-category">Ristorazione</small></strong><span aria-hidden="true">↗</span></a>
-                <a href="./showcase/index.html?scene=oltre" data-reel-scene="oltre" data-reel-title="OLTRE / Eventi e cultura" target="_blank" rel="noopener noreferrer"><img class="atelier-demo-preview" src="/images/demo-preview-oltre-culture.webp" width="480" height="320" alt="" loading="lazy" decoding="async" fetchpriority="low" /><span aria-hidden="true">05</span><strong>OLTRE<small class="atelier-demo-category">Eventi e cultura</small></strong><span aria-hidden="true">↗</span></a>
-              </nav>
-            </div>
-            <details class="atelier-brief" id="atelier-idea-web">
-              <summary><span>Descrivi la tua idea</span><span aria-hidden="true">+</span></summary>
-              <form data-idea-form data-service-label="Siti web &amp; e-commerce" action="https://wa.me/393479623498" method="get" target="_blank" rel="noopener noreferrer">
-                <label for="atelier-brief-web">Che cosa vuoi vendere, raccontare o far prenotare?</label>
-                <textarea id="atelier-brief-web" name="text" rows="3" required minlength="12" maxlength="1200" placeholder="Raccontaci il prodotto o il servizio, il pubblico e cosa deve fare il tuo nuovo sito." aria-describedby="atelier-brief-web-help"></textarea>
-                <div class="atelier-brief-bottom">
-                  <span class="idea-count" data-idea-count aria-hidden="true">0 / 1200</span>
-                  <button type="submit">Prepara su WhatsApp <span aria-hidden="true">↗</span></button>
-                </div>
-                <p class="idea-help" id="atelier-brief-web-help">Il testo si apre su WhatsApp: rileggilo e scegli tu quando inviarlo.</p>
-                <p class="idea-status" data-idea-status role="status" aria-live="polite"></p>
-              </form>
-            </details>
-            <p class="atelier-concept-note">Cinque demo navigabili. Interazioni dimostrative.</p>
-          </article>
-
-          <article id="brand" class="atelier-concept atelier-concept-brand atelier-case-chapter" aria-labelledby="forma-title">
-            <div class="atelier-concept-caption">
-              <div class="atelier-concept-heading">
-                <p class="atelier-eyebrow">02 / Brand</p>
-                <h3 id="forma-title">Loghi &amp;<br />identità.</h3>
-              </div>
-              <div class="atelier-concept-description">
-                <p>Un segno riconoscibile, dal packaging allo schermo.</p>
-                <p class="atelier-deliverables">Logo · Palette · Packaging</p>
-              </div>
-            </div>
-            <figure class="atelier-concept-visual atelier-service-film atelier-media-stage" data-service-film="brand">
-              <div class="atelier-film-surface">
+    <figcaption><span>01 / 05</span><span>Cinque siti demo</span>
+      <button type="button" data-media-toggle aria-controls="atelier-web-video" hidden>Ingrandisci</button></figcaption>
+  </figure>
+  <div class="text">
+    <h2 id="web-title">Siti <em>web</em><br>e negozi <br>online</h2>
+    <p>In poco tempo ti mostriamo una prima versione del sito. La proviamo insieme, dal primo clic alla prenotazione o all’acquisto.</p>
+    <div class="choices"><a class="action" href="#demo">Esplora le 5 demo</a><a class="action" href="#atelier-idea-web">Parliamo del sito</a></div>
+  </div>
+</section>
+<section id="brand" class="project" aria-labelledby="brand-title">
+  <figure data-service-film="brand">
+    <div class="atelier-film-surface">
                 <picture class="atelier-film-poster" aria-hidden="true">
                   <source media="(max-width: 760px) and (orientation: portrait)" srcset="/images/cacao-cinema-20261112-portrait.webp" />
                   <img src="/images/cacao-cinema-20261112-desktop.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async" fetchpriority="low" />
                 </picture>
-                <video id="atelier-brand-video" data-atelier-media data-media-label="il film 3D CACAO ATELIER" muted playsinline loop preload="none" data-src-desktop="./films/cacao-cinema-20261112-desktop.mp4" data-src-hd="./films/cacao-cinema-20261112-hd.mp4" data-src-compact="./films/cacao-cinema-20261112-compact.mp4" data-src-mobile="./films/cacao-cinema-20261112-portrait.mp4" data-poster-desktop="./images/cacao-cinema-20261112-desktop.webp" data-poster-mobile="./images/cacao-cinema-20261112-portrait.webp" width="1920" height="1080" aria-label="Il cofanetto CACAO ATELIER si apre e sei tavolette si sollevano in sequenza. La camera si avvicina alla carta, alla lamina e al cioccolato in rilievo."></video>
+                <video id="atelier-brand-video" data-atelier-media data-media-label="il film 3D CACAO ATELIER" muted playsinline loop preload="none" data-src-desktop="./films/cacao-cinema-20261112-desktop.mp4" data-src-hd="./films/cacao-cinema-20261112-hd.mp4" data-src-compact="./films/cacao-cinema-20261112-compact.mp4" data-src-touch="./films/cacao-cinema-touch.mp4" data-src-mobile="./films/cacao-cinema-20261112-portrait.mp4" data-poster-desktop="./images/cacao-cinema-20261112-desktop.webp" data-poster-mobile="./images/cacao-cinema-20261112-portrait.webp" width="1920" height="1080" aria-label="Il cofanetto CACAO ATELIER si apre e sei tavolette si sollevano in sequenza. La camera si avvicina alla carta, alla lamina e al cioccolato in rilievo."></video>
               </div>
-              <figcaption class="atelier-film-caption"><span>CACAO ATELIER / Brand e packaging</span><span>Logo, confezione, identità.</span></figcaption>
-              <button type="button" class="atelier-case-film-toggle" data-media-toggle aria-controls="atelier-brand-video" aria-label="Riproduci il film 3D CACAO ATELIER" aria-pressed="false" hidden><span data-media-symbol aria-hidden="true">▷</span><span data-media-label>Riproduci</span></button>
-            </figure>
-            <details class="atelier-brief" id="atelier-idea-brand">
-              <summary><span>Descrivi la tua idea</span><span aria-hidden="true">+</span></summary>
-              <form data-idea-form data-service-label="Branding &amp; identità" action="https://wa.me/393479623498" method="get" target="_blank" rel="noopener noreferrer">
-                <label for="atelier-brief-brand">Che cosa vuoi creare o cambiare nel tuo brand?</label>
-                <textarea id="atelier-brief-brand" name="text" rows="3" required minlength="12" maxlength="1200" placeholder="Raccontaci la tua attività, il pubblico e il punto da cui parti." aria-describedby="atelier-brief-brand-help"></textarea>
-                <div class="atelier-brief-bottom">
-                  <span class="idea-count" data-idea-count aria-hidden="true">0 / 1200</span>
-                  <button type="submit">Prepara su WhatsApp <span aria-hidden="true">↗</span></button>
-                </div>
-                <p class="idea-help" id="atelier-brief-brand-help">Il testo si apre su WhatsApp: rileggilo e scegli tu quando inviarlo.</p>
-                <p class="idea-status" data-idea-status role="status" aria-live="polite"></p>
-              </form>
-            </details>
-            <p class="atelier-concept-note">CACAO ATELIER / Concept originale.</p>
-          </article>
-
-          <article id="motion" class="atelier-concept atelier-concept-motion atelier-case-chapter" aria-labelledby="ora-title">
-            <div class="atelier-concept-caption">
-              <div class="atelier-concept-heading">
-                <p class="atelier-eyebrow">03 / Motion</p>
-                <h3 id="ora-title">Video &amp;<br />animazioni <span class="space-accent">3D.</span></h3>
-              </div>
-              <div class="atelier-concept-description">
-                <p>Il tuo prodotto. Da ogni prospettiva.</p>
-                <p class="atelier-deliverables">Spot · CGI · Loghi animati</p>
-              </div>
-            </div>
-            <figure class="atelier-concept-visual atelier-service-film atelier-media-stage" data-service-film="product">
-              <div class="atelier-film-surface">
+    <figcaption><span>02 / 05</span><span>CACAO Atelier · Concept</span>
+      <button type="button" data-media-toggle aria-controls="atelier-brand-video" hidden>Ingrandisci</button></figcaption>
+  </figure>
+  <div class="text">
+    <h2 id="brand-title">Marchi<br>e identità</h2>
+    <p>Quanto piccolo può diventare un logo? Per CACAO lo abbiamo provato sul cofanetto e poi su una singola tavoletta.</p>
+    <div class="choices"><a class="action" href="./showcase/index.html?scene=vela" target="_blank" rel="noopener noreferrer">Apri CACAO</a><a class="action" href="#atelier-idea-brand">Parliamo del marchio</a></div>
+  </div>
+</section>
+<section id="motion" class="project" aria-labelledby="motion-title">
+  <figure data-service-film="product">
+    <div class="atelier-film-surface">
                 <picture class="atelier-film-poster" aria-hidden="true">
                   <source media="(max-width: 760px) and (orientation: portrait)" srcset="/images/luma-mechanics-20261112-portrait.webp" />
                   <img src="/images/luma-mechanics-20261112-desktop.webp" width="2560" height="1440" alt="" loading="lazy" decoding="async" fetchpriority="low" />
                 </picture>
-                <video id="atelier-product-video" data-atelier-media data-media-label="il film di prodotto LUMA" muted playsinline loop preload="none" data-src-desktop="./films/luma-mechanics-20261112-desktop.mp4" data-src-hd="./films/luma-mechanics-20261112-hd.mp4" data-src-compact="./films/luma-mechanics-20261112-compact.mp4" data-src-mobile="./films/luma-mechanics-20261112-portrait.mp4" data-poster-desktop="./images/luma-mechanics-20261112-desktop.webp" data-poster-mobile="./images/luma-mechanics-20261112-portrait.webp" width="2560" height="1440" aria-label="Film LUMA: il corpo ruota, l’obiettivo si estende, le nove lamelle del diaframma si aprono e i selettori girano"></video>
+                <video id="atelier-product-video" data-atelier-media data-media-label="il film di prodotto LUMA" muted playsinline loop preload="none" data-src-desktop="./films/luma-mechanics-20261112-desktop.mp4" data-src-hd="./films/luma-mechanics-20261112-hd.mp4" data-src-compact="./films/luma-mechanics-20261112-compact.mp4" data-src-touch="./films/luma-mechanics-touch.mp4" data-src-mobile="./films/luma-mechanics-20261112-portrait.mp4" data-poster-desktop="./images/luma-mechanics-20261112-desktop.webp" data-poster-mobile="./images/luma-mechanics-20261112-portrait.webp" width="2560" height="1440" aria-label="Film LUMA: il corpo ruota, l’obiettivo si estende, le nove lamelle del diaframma si aprono e i selettori girano"></video>
               </div>
-              <figcaption class="atelier-film-caption"><span>LUMA / Film di prodotto</span><span>Spot di lancio / CGI prodotto.</span></figcaption>
-              <button type="button" class="atelier-case-film-toggle" data-media-toggle aria-controls="atelier-product-video" aria-label="Riproduci il film di prodotto LUMA" aria-pressed="false" hidden><span data-media-symbol aria-hidden="true">▷</span><span data-media-label>Riproduci</span></button>
-            </figure>
-            <details class="atelier-brief" id="atelier-idea-motion">
-              <summary><span>Descrivi la tua idea</span><span aria-hidden="true">+</span></summary>
-              <form data-idea-form data-service-label="Motion design &amp; immagini di prodotto" action="https://wa.me/393479623498" method="get" target="_blank" rel="noopener noreferrer">
-                <label for="atelier-brief-motion">Che cosa vuoi mettere in scena?</label>
-                <textarea id="atelier-brief-motion" name="text" rows="3" required minlength="12" maxlength="1200" placeholder="Un prodotto, un logo animato, un film di lancio: raccontaci il soggetto e l’obiettivo." aria-describedby="atelier-brief-motion-help"></textarea>
-                <div class="atelier-brief-bottom">
-                  <span class="idea-count" data-idea-count aria-hidden="true">0 / 1200</span>
-                  <button type="submit">Prepara su WhatsApp <span aria-hidden="true">↗</span></button>
-                </div>
-                <p class="idea-help" id="atelier-brief-motion-help">Il testo si apre su WhatsApp: rileggilo e scegli tu quando inviarlo.</p>
-                <p class="idea-status" data-idea-status role="status" aria-live="polite"></p>
-              </form>
-            </details>
-            <p class="atelier-concept-note">LUMA / Concept originale.</p>
-          </article>
-
-          <article id="campaign" class="atelier-concept atelier-concept-campaign atelier-case-chapter" aria-labelledby="spazio-title">
-            <div class="atelier-concept-caption">
-              <div class="atelier-concept-heading">
-                <p class="atelier-eyebrow">04 / Comunicazione</p>
-                <h3 id="spazio-title">Social &amp;<br />campagne.</h3>
-              </div>
-              <div class="atelier-concept-description">
-                <p>Un’idea forte, su ogni canale.</p>
-                <p class="atelier-deliverables">Social · Meta e Google · Eventi</p>
-              </div>
-            </div>
-            <figure class="atelier-concept-visual atelier-service-film atelier-campaign-film atelier-media-stage" data-service-film="campaign">
-              <div class="atelier-film-surface">
+    <figcaption><span>03 / 05</span><span>LUMA · Concept</span>
+      <button type="button" data-media-toggle aria-controls="atelier-product-video" hidden>Ingrandisci</button></figcaption>
+  </figure>
+  <div class="text">
+    <h2 id="motion-title">Video<br>e <em>3D</em></h2>
+    <p>Come si apre un diaframma? Abbiamo costruito l’obiettivo di LUMA in 3D per mostrare il movimento di ogni lamella.</p>
+    <div class="choices"><a class="action" href="./showcase/index.html?scene=nude" target="_blank" rel="noopener noreferrer">Apri LUMA</a><a class="action" href="#atelier-idea-motion">Proponi un video</a></div>
+  </div>
+</section>
+<section id="campaign" class="project" aria-labelledby="campaign-title">
+  <figure data-service-film="campaign">
+    <div class="atelier-film-surface">
                 <picture class="atelier-film-poster" aria-hidden="true">
                   <source media="(max-width: 760px) and (orientation: portrait)" srcset="/images/campaign-cinema-20261112-portrait.webp" />
                   <img src="/images/campaign-cinema-20261112-desktop.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async" fetchpriority="low" />
                 </picture>
-                <video id="atelier-campaign-video" data-start-buffer-mobile="3" data-atelier-media data-media-label="la campagna SHIFT" muted playsinline loop preload="none" data-src-desktop="./films/campaign-cinema-20261112-desktop.mp4" data-src-hd="./films/campaign-cinema-20261112-hd.mp4" data-src-compact="./films/campaign-cinema-20261112-compact.mp4" data-src-mobile="./films/campaign-cinema-20261112-portrait.mp4" data-poster-desktop="./images/campaign-cinema-20261112-desktop.webp" data-poster-mobile="./images/campaign-cinema-20261112-portrait.webp" width="1920" height="1080" aria-label="Il campionatore SHIFT PHASE 01 ruota, il selettore gira e i pad si animano. Tre pannelli si aprono per comporre una campagna verticale, quadrata e panoramica."></video>
+                <video id="atelier-campaign-video" data-start-buffer-mobile="3" data-atelier-media data-media-label="la campagna SHIFT" muted playsinline loop preload="none" data-src-desktop="./films/campaign-cinema-20261112-desktop.mp4" data-src-hd="./films/campaign-cinema-20261112-hd.mp4" data-src-compact="./films/campaign-cinema-20261112-compact.mp4" data-src-touch="./films/campaign-cinema-touch.mp4" data-src-mobile="./films/campaign-cinema-20261112-portrait.mp4" data-poster-desktop="./images/campaign-cinema-20261112-desktop.webp" data-poster-mobile="./images/campaign-cinema-20261112-portrait.webp" width="1920" height="1080" aria-label="Il campionatore SHIFT PHASE 01 ruota, il selettore gira e i pad si animano. Tre pannelli si aprono per comporre una campagna verticale, quadrata e panoramica."></video>
               </div>
-              <figcaption class="atelier-film-caption"><span>SHIFT PHASE 01 / Campagna prodotto</span><span>Un messaggio, più formati.</span></figcaption>
-              <button type="button" class="atelier-case-film-toggle" data-media-toggle aria-controls="atelier-campaign-video" aria-label="Riproduci la campagna SHIFT" aria-pressed="false" hidden><span data-media-symbol aria-hidden="true">▷</span><span data-media-label>Riproduci</span></button>
-            </figure>
-
-            <details class="atelier-brief" id="atelier-idea-campaign">
-              <summary><span>Descrivi la tua idea</span><span aria-hidden="true">+</span></summary>
-              <form data-idea-form data-service-label="Contenuti &amp; campagne" action="https://wa.me/393479623498" method="get" target="_blank" rel="noopener noreferrer">
-                <label for="atelier-brief-campaign">Che cosa vuoi promuovere e a chi vuoi arrivare?</label>
-                <textarea id="atelier-brief-campaign" name="text" rows="3" required minlength="12" maxlength="1200" placeholder="Raccontaci il brand, l’evento o l’iniziativa e il pubblico che vuoi coinvolgere." aria-describedby="atelier-brief-campaign-help"></textarea>
-                <div class="atelier-brief-bottom">
-                  <span class="idea-count" data-idea-count aria-hidden="true">0 / 1200</span>
-                  <button type="submit">Prepara su WhatsApp <span aria-hidden="true">↗</span></button>
-                </div>
-                <p class="idea-help" id="atelier-brief-campaign-help">Il testo si apre su WhatsApp: rileggilo e scegli tu quando inviarlo.</p>
-                <p class="idea-status" data-idea-status role="status" aria-live="polite"></p>
-              </form>
-            </details>
-            <p class="atelier-concept-note">SHIFT PHASE 01 / Concept originale.</p>
-          </article>
-        </div>
-      </section>
-
-
-      <section class="atelier-funding" id="funding" aria-labelledby="funding-title">
-        <div class="atelier-funding-heading">
-          <p class="atelier-eyebrow">05 / Aziende · APS · ASD</p>
-          <h2 id="funding-title">Progetti &amp;<br />bandi.</h2>
-          <p>Dalla tua idea al progetto: scrittura, budget e candidatura. Insieme.</p>
-        </div>
-        <figure class="funding-journey" data-funding-journey aria-label="Dall’idea al progetto: una linea disegna ideazione, progettazione insieme, candidatura e realizzazione">
+    <figcaption><span>04 / 05</span><span>SHIFT · Concept</span>
+      <button type="button" data-media-toggle aria-controls="atelier-campaign-video" hidden>Ingrandisci</button></figcaption>
+  </figure>
+  <div class="text">
+    <h2 id="campaign-title">Social e<br>campagne</h2>
+    <p>Come cambia una campagna passando da una storia a un banner? Guarda i tre formati che abbiamo creato per SHIFT.</p>
+    <div class="choices"><a class="action" href="./showcase/index.html?scene=shift" target="_blank" rel="noopener noreferrer">Apri SHIFT</a><a class="action" href="#atelier-idea-campaign">Pianifica una campagna</a></div>
+  </div>
+</section>
+<section id="funding" class="project paper" aria-labelledby="funding-title">
+<figure class="funding-journey" data-funding-journey aria-label="Dall’idea al progetto: una linea disegna ideazione, progettazione insieme, candidatura e realizzazione">
           <picture class="funding-journey-poster" aria-hidden="true">
             <source media="(max-width: 760px) and (orientation: portrait)" srcset="/images/funding-journey-mobile.svg" />
             <img src="/images/funding-journey.svg" width="1600" height="900" alt="" loading="lazy" decoding="async" fetchpriority="low" />
           </picture>
           <div class="funding-journey-canvas" id="funding-journey-canvas" data-journey-canvas aria-hidden="true"></div>
-          <figcaption class="funding-journey-caption"><span data-journey-step>SPACE / Progettazione condivisa</span><strong data-journey-heading>Dall’idea alla realtà.</strong></figcaption>
-          <ol class="funding-journey-rail" aria-label="Le fasi del progetto"><li data-journey-phase>Idea</li><li data-journey-phase>Insieme</li><li data-journey-phase>Candidatura</li><li data-journey-phase>Prende vita</li></ol>
-          <button class="funding-journey-replay" type="button" data-journey-replay aria-controls="funding-journey-canvas" aria-label="Rivedi il percorso dall’inizio" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8a8 8 0 1 1-1 8M5 3v5h5" /></svg></button>
-          <button class="funding-journey-toggle" type="button" data-journey-toggle aria-controls="funding-journey-canvas" aria-label="Riproduci il percorso dall’idea al progetto" aria-pressed="false" hidden><svg viewBox="0 0 24 24" data-journey-play aria-hidden="true"><path d="M8 5l11 7-11 7Z" /></svg><svg viewBox="0 0 24 24" data-journey-pause aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg></button>
-        </figure>
-        <div class="atelier-funding-content">
-          <ol class="atelier-funding-steps">
-            <li><span>01</span><h3>Idea</h3></li>
-            <li><span>02</span><h3>Progetto insieme</h3></li>
-            <li><span>03</span><h3>Candidatura</h3></li>
-            <li><span>04</span><h3>Realizzazione</h3></li>
-          </ol>
-          <p class="atelier-funding-sources">Bandi UE, nazionali, regionali e provinciali. Privati, fondazioni e banche.</p>
-          <details class="atelier-brief" id="atelier-idea-funding">
-            <summary><span>Descrivi la tua idea</span><span aria-hidden="true">+</span></summary>
-            <form data-idea-form data-service-label="Progetti &amp; bandi" action="https://wa.me/393479623498" method="get" target="_blank" rel="noopener noreferrer">
+          <figcaption><span>05 / 05</span><span data-journey-step>Progettazione</span>
+    <button data-journey-replay type="button" hidden>Rivedi</button>
+    <button data-journey-toggle type="button" hidden>Pausa</button></figcaption>
+  </figure>
+  <div class="text">
+    <h2 id="funding-title">Progetti<br>e bandi</h2>
+    <p>Hai in mente un progetto per la tua impresa, APS o ASD? Verifichiamo i requisiti del bando e prepariamo insieme il budget e la candidatura.</p>
+    <div class="choices"><a class="action" href="#percorso">Come lavoriamo</a><a class="action" href="#atelier-idea-funding">Raccontaci il progetto</a></div>
+  </div>
+</section>
+
+<section id="contact" aria-labelledby="contact-title">
+ <div class="text">
+  <h2 id="contact-title">Parliamone<span>.</span></h2>
+  <p>Gabriele Capponi e Mattia Tanzi<br><a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Stradello%20Conrad%20Marca%20Relli%201%2C%20Parma">Stradello Conrad Marca Relli 1, Parma</a></p>
+  <div class="choices"><a class="action" href="https://wa.me/393479623498?text=Ciao%20Gabriele%20e%20Mattia%2C%20vi%20scrivo%20per" target="_blank" rel="noopener noreferrer">Scrivici su WhatsApp</a>
+  <a class="phone" href="tel:+393479623498">347 962 3498</a></div>
+  <small class="mono">P. IVA 03088770346</small>
+ </div>
+</section>
+</main>
+<footer>
+  <div class="dial mono" aria-hidden="true"><span>00</span><i></i></div>
+  <nav aria-label="Capitoli">
+   <a href="#web">Web</a><a href="#brand">Identità</a><a href="#motion">3D</a><a href="#campaign">Social</a><a href="#funding">Bandi</a>
+  </nav>
+  <div class="actions">
+    <button id="pause" type="button" title="Pausa movimento" aria-label="Pausa movimento"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.25"/><path id="glyph" fill="currentColor" d="M11 10h3v12h-3zm7 0h3v12h-3z"/></svg><span>Pausa</span></button>
+  </div>
+</footer>
+<aside>
+ <div class="sheet" id="services"><h2>Servizi</h2>
+  <nav class="atelier-service-index" aria-label="Tutti i servizi">
+    <a href="#web"><img src="/images/cinematic-web-20261110-thumb.webp" width="320" height="180" alt="" loading="lazy" decoding="async" fetchpriority="low" /><span class="mono">01</span><strong>Siti web</strong></a>
+    <a href="#brand"><img src="/images/cacao-cinema-20261112-thumb.webp" width="320" height="180" alt="" loading="lazy" decoding="async" fetchpriority="low" /><span class="mono">02</span><strong>Loghi e identità</strong></a>
+    <a href="#motion"><img src="/images/luma-mechanics-20261112-thumb.webp" width="320" height="180" alt="" loading="lazy" decoding="async" fetchpriority="low" /><span class="mono">03</span><strong>Video e animazioni 3D</strong></a>
+    <a href="#campaign"><img src="/images/campaign-cinema-20261112-thumb.webp" width="320" height="180" alt="" loading="lazy" decoding="async" fetchpriority="low" /><span class="mono">04</span><strong>Social e campagne</strong></a>
+    <a href="#funding"><img src="/images/funding-journey.svg" width="320" height="180" alt="" loading="lazy" decoding="async" fetchpriority="low" /><span class="mono">05</span><strong>Progetti e bandi</strong></a>
+  </nav>
+  <a class="action" href="#demo">Esplora le cinque demo web</a>
+ </div>
+ <div class="sheet" id="demo" data-parent="web"><h2>Cinque siti da provare</h2>
+  <p>Sono progetti dimostrativi dello studio. Puoi provare un acquisto o una prenotazione senza effettuare un ordine reale.</p>
+  <nav class="demos" aria-label="Apri una demo in una nuova scheda">
+<a href="./showcase/index.html?scene=shift" data-reel-scene="shift" data-reel-title="E-commerce / Strumenti musicali" target="_blank" rel="noopener noreferrer"><img class="atelier-demo-preview" src="/images/demo-preview-shift.webp" width="480" height="320" alt="" loading="lazy" decoding="async" fetchpriority="low" /><span aria-hidden="true">01</span><strong>PHASE 01<small class="atelier-demo-category">E-commerce</small></strong></a>
+<a href="./showcase/index.html?scene=vela" data-reel-scene="vela" data-reel-title="CACAO / Cioccolato e regali" target="_blank" rel="noopener noreferrer"><img class="atelier-demo-preview" src="/images/demo-preview-cacao.webp" width="480" height="320" alt="" loading="lazy" decoding="async" fetchpriority="low" /><span aria-hidden="true">02</span><strong>CACAO<small class="atelier-demo-category">Cioccolato</small></strong></a>
+<a href="./showcase/index.html?scene=nude" data-reel-scene="nude" data-reel-title="LUMA / Fotografia e contenuti" target="_blank" rel="noopener noreferrer"><img class="atelier-demo-preview" src="/images/demo-preview-luma.webp" width="480" height="320" alt="" loading="lazy" decoding="async" fetchpriority="low" /><span aria-hidden="true">03</span><strong>LUMA<small class="atelier-demo-category">Studio foto</small></strong></a>
+<a href="./showcase/index.html?scene=basilico" data-reel-scene="basilico" data-reel-title="BASILICO / Ristorazione e prenotazioni" target="_blank" rel="noopener noreferrer"><img class="atelier-demo-preview" src="/images/demo-preview-basilico.webp" width="480" height="320" alt="" loading="lazy" decoding="async" fetchpriority="low" /><span aria-hidden="true">04</span><strong>BASILICO<small class="atelier-demo-category">Ristorazione</small></strong></a>
+<a href="./showcase/index.html?scene=oltre" data-reel-scene="oltre" data-reel-title="OLTRE / Eventi e cultura" target="_blank" rel="noopener noreferrer"><img class="atelier-demo-preview" src="/images/demo-preview-oltre-culture.webp" width="480" height="320" alt="" loading="lazy" decoding="async" fetchpriority="low" /><span aria-hidden="true">05</span><strong>OLTRE<small class="atelier-demo-category">Eventi e cultura</small></strong></a>  </nav>
+ </div>
+ <div class="sheet" id="percorso" data-parent="funding"><h2>Dal bando alla candidatura</h2>
+  <p>Esaminiamo i bandi europei, nazionali e locali, oltre alle opportunità di enti privati, fondazioni e banche.</p>
+  <ol><li>Definiamo insieme obiettivi e destinatari.</li><li>Verifichiamo requisiti, tempi e spese ammissibili.</li><li>Scriviamo il progetto e prepariamo il budget.</li><li>Ti affianchiamo nella candidatura. La selezione spetta all’ente che pubblica il bando.</li></ol>
+  <a class="action" href="#atelier-idea-funding">Descrivi il tuo progetto</a>
+ </div>
+<div class="sheet" data-parent="web" id="atelier-idea-web"><h2>Siti web</h2>
+<form data-idea-form data-service-label="Siti web &amp; e-commerce" action="https://wa.me/393479623498" method="get" target="_blank" rel="noopener noreferrer">
+                <label for="atelier-brief-web">Che cosa vuoi vendere, raccontare o far prenotare?</label>
+                <textarea id="atelier-brief-web" name="text" rows="3" required minlength="12" maxlength="1200" placeholder="Raccontaci il prodotto o il servizio, il pubblico e cosa deve fare il tuo nuovo sito." aria-describedby="atelier-brief-web-help"></textarea>
+                <div class="atelier-brief-bottom">
+                  <span class="idea-count" data-idea-count aria-hidden="true"></span>
+                  <button type="submit">Apri la bozza su WhatsApp</button>
+                </div>
+                <p class="idea-help" id="atelier-brief-web-help">Puoi modificare la bozza prima di inviarla.</p>
+                <p class="idea-status" data-idea-status role="status" aria-live="polite"></p>
+              </form></div>
+<div class="sheet" data-parent="brand" id="atelier-idea-brand"><h2>Loghi e identità</h2>
+<form data-idea-form data-service-label="Branding &amp; identità" action="https://wa.me/393479623498" method="get" target="_blank" rel="noopener noreferrer">
+                <label for="atelier-brief-brand">Che cosa vuoi creare o cambiare nel tuo brand?</label>
+                <textarea id="atelier-brief-brand" name="text" rows="3" required minlength="12" maxlength="1200" placeholder="Raccontaci la tua attività, il pubblico e il punto da cui parti." aria-describedby="atelier-brief-brand-help"></textarea>
+                <div class="atelier-brief-bottom">
+                  <span class="idea-count" data-idea-count aria-hidden="true"></span>
+                  <button type="submit">Apri la bozza su WhatsApp</button>
+                </div>
+                <p class="idea-help" id="atelier-brief-brand-help">Puoi modificare la bozza prima di inviarla.</p>
+                <p class="idea-status" data-idea-status role="status" aria-live="polite"></p>
+              </form></div>
+<div class="sheet" data-parent="motion" id="atelier-idea-motion"><h2>Video e animazioni 3D</h2>
+<form data-idea-form data-service-label="Motion design &amp; immagini di prodotto" action="https://wa.me/393479623498" method="get" target="_blank" rel="noopener noreferrer">
+                <label for="atelier-brief-motion">Che cosa vuoi mettere in scena?</label>
+                <textarea id="atelier-brief-motion" name="text" rows="3" required minlength="12" maxlength="1200" placeholder="Un prodotto, un logo animato, un film di lancio: raccontaci il soggetto e l’obiettivo." aria-describedby="atelier-brief-motion-help"></textarea>
+                <div class="atelier-brief-bottom">
+                  <span class="idea-count" data-idea-count aria-hidden="true"></span>
+                  <button type="submit">Apri la bozza su WhatsApp</button>
+                </div>
+                <p class="idea-help" id="atelier-brief-motion-help">Puoi modificare la bozza prima di inviarla.</p>
+                <p class="idea-status" data-idea-status role="status" aria-live="polite"></p>
+              </form></div>
+<div class="sheet" data-parent="campaign" id="atelier-idea-campaign"><h2>Social e campagne</h2>
+<form data-idea-form data-service-label="Contenuti &amp; campagne" action="https://wa.me/393479623498" method="get" target="_blank" rel="noopener noreferrer">
+                <label for="atelier-brief-campaign">Che cosa vuoi promuovere e a chi vuoi arrivare?</label>
+                <textarea id="atelier-brief-campaign" name="text" rows="3" required minlength="12" maxlength="1200" placeholder="Raccontaci il brand, l’evento o l’iniziativa e il pubblico che vuoi coinvolgere." aria-describedby="atelier-brief-campaign-help"></textarea>
+                <div class="atelier-brief-bottom">
+                  <span class="idea-count" data-idea-count aria-hidden="true"></span>
+                  <button type="submit">Apri la bozza su WhatsApp</button>
+                </div>
+                <p class="idea-help" id="atelier-brief-campaign-help">Puoi modificare la bozza prima di inviarla.</p>
+                <p class="idea-status" data-idea-status role="status" aria-live="polite"></p>
+              </form></div>
+<div class="sheet" data-parent="funding" id="atelier-idea-funding"><h2>Progetti e bandi</h2>
+<form data-idea-form data-service-label="Progetti &amp; bandi" action="https://wa.me/393479623498" method="get" target="_blank" rel="noopener noreferrer">
               <label for="atelier-brief-funding">Qual è l’idea e per quale organizzazione?</label>
               <textarea id="atelier-brief-funding" name="text" rows="3" required minlength="12" maxlength="1200" placeholder="Un’impresa, un’APS o un’ASD: descrivi l’iniziativa, il territorio e l’obiettivo." aria-describedby="atelier-brief-funding-help"></textarea>
               <div class="atelier-brief-bottom">
-                <span class="idea-count" data-idea-count aria-hidden="true">0 / 1200</span>
-                <button type="submit">Prepara su WhatsApp <span aria-hidden="true">↗</span></button>
+                <span class="idea-count" data-idea-count aria-hidden="true"></span>
+                <button type="submit">Apri la bozza su WhatsApp</button>
               </div>
-              <p class="idea-help" id="atelier-brief-funding-help">Il testo si apre su WhatsApp: rileggilo e scegli tu quando inviarlo.</p>
+              <p class="idea-help" id="atelier-brief-funding-help">Puoi modificare la bozza prima di inviarla.</p>
               <p class="idea-status" data-idea-status role="status" aria-live="polite"></p>
-            </form>
-          </details>
-          <p class="atelier-funding-note">Opportunità e requisiti da verificare per ogni progetto.</p>
-        </div>
-      </section>
-    </main>
-
-    <footer class="atelier-footer" id="contact" aria-labelledby="contact-title">
-      <div class="atelier-contact-top">
-        <div>
-          <p class="atelier-eyebrow">Hai qualcosa in mente?</p>
-          <h2 id="contact-title">Diamogli<br /><em>spazio.</em></h2>
-        </div>
-        <div class="atelier-contact-actions">
-          <a class="atelier-button" href="https://wa.me/393479623498?text=Ciao%20Space%20Media%20Studio%2C%20vorrei%20parlare%20di%20un%20progetto." target="_blank" rel="noopener noreferrer">Parliamone su WhatsApp <span aria-hidden="true">↗</span></a>
-          <a class="atelier-phone" href="tel:+393479623498">347 962 3498 <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-      <div class="atelier-footer-details">
-        <p><strong>Space Media Studio</strong><br />Gabriele Capponi &amp; Mattia Tanzi</p>
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=Stradello%20Conrad%20Marca%20Relli%201%2C%20Parma" target="_blank" rel="noopener noreferrer">Stradello Conrad Marca Relli 1<br />Parma, Italia <span aria-hidden="true">↗</span></a>
-        <a href="#top">Torna all’inizio <span aria-hidden="true">↑</span></a>
-      </div>
-      <div class="atelier-footer-bottom">
-        <span>© <span data-year>2026</span> Space Media Studio</span>
-        <span>Atelier / Anteprima della nuova direzione</span>
-      </div>
-      <details class="atelier-credits">
-        <summary>Concept e crediti <span aria-hidden="true">+</span></summary>
-        <p>Ripresa dell’acqua di <a href="https://www.pexels.com/video/a-drop-of-water-in-a-bowl-with-a-black-background-16392049/" target="_blank" rel="noopener noreferrer">Film Composite su Pexels</a>. Montaggio e color grading di Space Media Studio. Lo studio di apertura, il campionatore e la fotocamera sono modellati in Blender. Le demo includono immagini generate con Higgsfield.</p>
-        <p>Lo studio di apertura è immaginario. Tutti gli esempi sono concept non commissionati, non clienti acquisiti. I materiali generativi illustrano una direzione creativa; non documentano prodotti reali o simulazioni fisiche.</p>
-      </details>
-    </footer>
-
-    <script type="module" src="/src/atelier.js"></script>
-  </body>
-</html>
+            </form></div>
+</aside>
+<dialog id="panel" aria-label="Space Media Studio"><button class="dismiss" type="button">Chiudi</button></dialog>
+<script type="module" src="/src/regia.js"></script>
+</body></html>

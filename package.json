@@ -8,7 +8,7 @@
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
     "deploy": "node scripts/deploy-pages.mjs",
-    "test": "npm run test:atelier && npm run test:assets && npm run test:deploy",
+    "test": "node scripts/check-space-motion.mjs && npm run test:atelier && npm run test:assets && npm run test:deploy",
     "test:assets": "node scripts/check-active-assets.mjs",
     "test:deploy": "node scripts/check-deploy-pages.mjs",
     "assets:check": "node scripts/active-assets.mjs",

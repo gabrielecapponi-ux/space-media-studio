@@ -38,7 +38,10 @@ export function replaceProductionBundle(bundleDirectory, destinationDirectory) {
   if (contains(source, destination) || contains(destination, source)) {
     throw new Error("The production bundle and publishing checkout must be separate, non-nested directories.");
   }
-  const entries = readdirSync(bundleDirectory, { withFileTypes: true });
+  // macOS on external exFAT volumes writes AppleDouble resource forks.
+  // Never publish them. Keep rejecting unknown directories and symlinks.
+  const entries = readdirSync(bundleDirectory, { withFileTypes: true })
+    .filter(entry => !(entry.isFile() && entry.name.startsWith("._")));
   if (!entries.some((entry) => entry.name === "index.html" && entry.isFile())) {
     throw new Error("The production bundle must contain an index.html file.");
   }
@@ -56,6 +59,7 @@ export function replaceProductionBundle(bundleDirectory, destinationDirectory) {
   for (const entry of entries) {
     cpSync(join(bundleDirectory, entry.name), join(destinationDirectory, entry.name), {
       recursive: true, force: false, errorOnExist: true,
+      filter: path => !path.split(sep).at(-1).startsWith("._"),
     });
   }
   writeFileSync(join(destinationDirectory, ".nojekyll"), "");
@@ -148,7 +152,7 @@ async function publish(sourceRef) {
     run("git", ["config", "user.name", identity[1]], directory);
     run("git", ["config", "user.email", identity[2]], directory);
     replaceProductionBundle(bundleDirectory, directory);
-    run("git", ["add", "--all"], directory);
+    run("git", ["add", "--all", "--", ".", ":(exclude,glob)**/._*"], directory);
     const changes = spawnSync("git", ["diff", "--cached", "--quiet"], { cwd: directory });
     if (changes.status === 1) {
       run("git", ["commit", "-m", `Publish Space Media from ${commit}`], directory);

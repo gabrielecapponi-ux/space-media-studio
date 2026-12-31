@@ -37,6 +37,17 @@ test("Replaces owned files and preserves client site and domain configuration", 
   assert.equal(existsSync(join(destination, ".nojekyll")), true);
 });
 
+test("Excludes root and nested AppleDouble metadata from the release", ({bundle,destination}) => {
+  writeFileSync(join(bundle,"._resource"),"metadata");
+  mkdirSync(join(bundle,"images"));
+  writeFileSync(join(bundle,"images","._sidecar"),"metadata");
+  writeFileSync(join(bundle,"images","hero.webp"),"photo");
+  replaceProductionBundle(bundle,destination);
+  assert(!existsSync(join(destination,"._resource")));
+  assert(!existsSync(join(destination,"images","._sidecar")));
+  assert.equal(readFileSync(join(destination,"images","hero.webp"),"utf8"),"photo");
+});
+
 test("Rejects an unknown root without changing the previous home", ({ bundle, destination }) => {
   mkdirSync(join(bundle, "mrsmeet"));
   assert.throws(() => replaceProductionBundle(bundle, destination), /Unowned production path/);
@@ -126,6 +137,7 @@ try {
 
   const toolDirectory = join(archiveRoot, "tools");
   mkdirSync(toolDirectory);
+  writeFileSync(join(toolDirectory, "package.json"), JSON.stringify({ type: "commonjs" }));
   const failingTar = join(toolDirectory, "tar");
   writeFileSync(failingTar, `#!${process.execPath}\nconst fs = require("node:fs");\nconst path = require("node:path");\nfs.writeFileSync(path.join(process.argv.at(-1), "partial.txt"), "partial");\nprocess.stderr.write("intentional extractor failure");\nprocess.exit(23);\n`);
   chmodSync(failingTar, 0o755);
