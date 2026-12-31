@@ -29,11 +29,11 @@
 .cacao-hero{grid-template-columns:42% 58%}.cacao-hero h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(86px,8.2vw,174px);letter-spacing:-.065em;font-weight:400;line-height:.9}.cacao-hero h1 em{font-style:italic}.cacao-selection{margin-top:32px;display:flex;gap:8px;flex-direction:column;border-top:1px solid var(--line);padding-top:16px;width:100%;max-width:350px}.cacao-selection>span{font:10px Mono,monospace;letter-spacing:.08em}.cacao-selection>strong{font-size:16px;font-weight:500}.cacao-hero .primary-action{margin-top:18px;background:#763d2b;color:#fff3df}.product-note{font:11px/1.5 Mono,monospace;margin-top:12px;opacity:.75}
 .cacao-visual{background:#8b5a40}.cacao-visual img{object-position:48% 50%}.cacao-visual figcaption{background:#45291e;color:#f0e7d7}.cacao-details h2{font-family:Georgia,serif;font-weight:400}.cacao-notes{display:grid;gap:0}.cacao-notes p{display:grid;grid-template-columns:40px 1fr;gap:10px 12px;max-width:none!important;border-top:1px solid var(--line);padding:26px 0}.cacao-notes p>span{font:11px Mono,monospace;padding-top:7px}.cacao-notes strong{font:36px/1.15 Georgia,serif;font-weight:400}.cacao-notes small{grid-column:2;font-size:14px}
 /* LUMA — a photographic object, an editorial service and one clear next step. */
-.site-luma{--background:#101311;--text:#e6e8dd;--line:#e6e8dd35}.luma-logo{font-size:40px;letter-spacing:-.065em}.luma-logo>span{max-width:65px;font-size:9px}.luma-nav .nav-action{border-bottom:1px solid #cce657;color:#d8ec86}.luma-hero{grid-template-columns:41% 59%}.luma-hero .kicker{display:flex;align-items:center;gap:10px;font-size:10px}.luma-hero .kicker i{width:7px;height:7px;display:block;background:#d8ec86;flex-shrink:0}.luma-hero h1{font-size:clamp(82px,7.7vw,166px);font-weight:500}.luma-hero h1 em{font-style:normal;color:#d8ec86}.luma-hero .primary-action{background:#d8ec86;color:#151a10}.luma-coordinate{margin-top:25px;font:10px/1.6 Mono,monospace;opacity:.62}.luma-visual{background:#080b08}.luma-visual img{object-fit:contain}.luma-visual figcaption{background:#080b08;font-size:10px}.luma-visual figcaption>span:last-child{font-size:22px;letter-spacing:5px}.luma-details em{font-family:Georgia,serif;font-weight:400}.luma-services{border-top:1px solid var(--line)}.luma-services button{display:grid;grid-template-columns:28px 1fr 22px;gap:12px;width:100%;text-align:left;align-items:center;padding:28px 0;border-bottom:1px solid var(--line);background:none;color:inherit;min-height:92px}.luma-services button>span{font:11px Mono,monospace}.luma-services strong{font-size:clamp(20px,1.8vw,32px);font-weight:400;letter-spacing:-.04em}.luma-services button>span:last-child{font:24px Space,sans-serif;color:#d8ec86}
+.site-luma{--background:#101311;--text:#e6e8dd;--line:#e6e8dd35}.luma-logo{font-size:40px;letter-spacing:-.065em}.luma-logo>span{max-width:65px;font-size:9px}.luma-nav .nav-action{border-bottom:1px solid #cce657;color:#d8ec86}.luma-hero{grid-template-columns:41% 59%}.luma-hero .kicker{display:flex;align-items:center;gap:10px;font-size:10px}.luma-hero h1{font-size:clamp(82px,7.7vw,166px);font-weight:500}.luma-hero h1 em{font-style:normal;color:#d8ec86}.luma-hero .primary-action{background:#d8ec86;color:#151a10}.luma-coordinate{margin-top:25px;font:10px/1.6 Mono,monospace;opacity:.62}.luma-visual{background:#080b08}.luma-visual img{object-fit:contain}.luma-visual figcaption{background:#080b08;font-size:10px}.luma-visual figcaption>span:last-child{font:inherit}.luma-details em{font-family:Georgia,serif;font-weight:400}.luma-services{border-top:1px solid var(--line)}.luma-services button{display:grid;grid-template-columns:28px 1fr 22px;gap:12px;width:100%;text-align:left;align-items:center;padding:28px 0;border-bottom:1px solid var(--line);background:none;color:inherit;min-height:92px}.luma-services button>span{font:11px Mono,monospace}.luma-services strong{font-size:clamp(20px,1.8vw,32px);font-weight:400;letter-spacing:-.04em}.luma-services button>span:last-child{font:24px Space,sans-serif;color:#d8ec86}
 /* BASILICO — a convivial restaurant, with the menu as an editorial centerpiece. */
 .site-basilico{--background:#f2e5cf;--text:#773c2e;--line:#773c2e36}.basilico-logo{font-family:Georgia,serif;font-style:italic;font-size:46px;font-weight:400;letter-spacing:-.07em}.basilico-nav{border-color:#773c2e36}.basilico-nav .nav-action{border-bottom:1px solid currentColor}.basilico-hero{grid-template-columns:44% 56%}.basilico-hero h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(82px,7.8vw,164px);line-height:.94}.basilico-hero h1 em{font-style:italic}.basilico-hero .primary-action{background:#773c2e;color:#f9edda}.basilico-hero .text-action{margin-top:9px;border:0;opacity:.85}.basilico-visual{background:#8e4e37}.basilico-visual img{object-position:50% 50%}.basilico-visual figcaption{background:#773c2e;color:#f2e5cf}.basilico-details h2{font-family:Georgia,serif}.food-menu p{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding:22px 0;max-width:none!important}.food-menu p>span{font:10px/1.6 Mono,monospace;letter-spacing:.055em}.food-menu strong{font:30px/1.2 Georgia,serif;font-weight:400}.food-menu small{font-size:14px;line-height:1.5;opacity:.8}
 /* OLTRE — a culture programme with a original Blender sculpture and real paths. */
-.site-oltre{--background:#141615;--text:#eeeae0;--line:#eeeae03a}.oltre-nav{background:#eeeae0;color:#1a1c18}.oltre-logo{font-size:44px;letter-spacing:-.08em;gap:14px}.oltre-logo>span{font-size:8px;max-width:70px;letter-spacing:.08em}.oltre-nav .nav-action{background:#ea5f2a;color:#171913;padding-inline:18px}.oltre-hero{grid-template-columns:45% 55%;background:#141615}.oltre-hero .kicker{color:#ee8a5d;letter-spacing:.09em}.oltre-hero h1{font-size:clamp(77px,7.7vw,165px);font-weight:500;letter-spacing:-.075em;line-height:.94}.oltre-hero h1 em{font-style:normal;color:#f3743b}.oltre-hero .primary-action{background:#f3743b;color:#151913}.oltre-edition{font:10px/1.6 Mono,monospace;margin-top:24px;opacity:.65}.oltre-visual{background:#141615;display:grid;align-items:center}.oltre-visual img{height:auto;object-fit:contain;aspect-ratio:1;max-height:100%;transform-origin:center}.oltre-visual figcaption{background:#141615;font-size:10px;color:#cccabd}.oltre-visual figcaption>span:last-child{font:25px Space,sans-serif;color:#f3743b}.oltre-program{background:#eeeae0;color:#1b211c;--line:#1b211c40;grid-template-columns:42% 1fr;gap:5vw}.oltre-program h2 em{font-family:Georgia,serif}.program-list{border-top:1px solid var(--line)}.program-list button{display:grid;grid-template-columns:60px 1fr 24px;align-items:start;gap:18px;width:100%;text-align:left;min-height:120px;padding:24px 0;background:transparent;border-bottom:1px solid var(--line);color:inherit}.program-time{font:12px/1.5 Mono,monospace;padding-top:3px}.program-list button>span:nth-child(2){display:flex;flex-direction:column;gap:9px}.program-list small{font:10px/1.5 Mono,monospace;letter-spacing:.03em}.program-list strong{font-size:clamp(22px,2vw,36px);font-weight:500;letter-spacing:-.055em;line-height:1.1}.program-list em{font-size:13px;line-height:1.5;font-style:normal;opacity:.7}.program-list button>span:last-child{font-size:24px;color:#a63b17}.oltre-community{padding:70px var(--gutter);display:grid;grid-template-columns:1.2fr 1fr;gap:24px 8vw;align-items:end;background:#db693a;color:#1c2117}.oltre-community h2{grid-area:2/1/4/2;font-size:clamp(48px,5vw,100px);font-weight:500;line-height:1;letter-spacing:-.065em}.oltre-community h2 em{font-family:Georgia,serif}.oltre-community>p:not(.kicker){grid-area:2/2;font-size:17px;line-height:1.6;max-width:39ch}.oltre-community>.primary-action{grid-area:3/2;margin:0;background:#172019;color:#f7ebd7}
+.site-oltre{--background:#141615;--text:#eeeae0;--line:#eeeae03a}.oltre-nav{background:#eeeae0;color:#1a1c18}.oltre-logo{font-size:44px;letter-spacing:-.08em;gap:14px}.oltre-logo>span{font-size:8px;max-width:70px;letter-spacing:.08em}.oltre-nav .nav-action{background:#ea5f2a;color:#171913;padding-inline:18px}.oltre-hero{grid-template-columns:45% 55%;background:#141615}.oltre-hero .kicker{color:#ee8a5d;letter-spacing:.09em}.oltre-hero h1{font-size:clamp(77px,7.7vw,165px);font-weight:500;letter-spacing:-.075em;line-height:.94}.oltre-hero h1 em{font-style:normal;color:#f3743b}.oltre-hero .primary-action{background:#f3743b;color:#151913}.oltre-edition{font:10px/1.6 Mono,monospace;margin-top:24px;opacity:.65}.oltre-visual{background:#141615;display:grid;align-items:center}.oltre-visual img{height:auto;object-fit:contain;aspect-ratio:1;max-height:100%;transform-origin:center}.oltre-visual figcaption{background:#141615;font-size:10px;color:#cccabd}.oltre-visual figcaption>span:last-child{font:inherit;color:#f3743b}.oltre-program{background:#eeeae0;color:#1b211c;--line:#1b211c40;grid-template-columns:42% 1fr;gap:5vw}.oltre-program h2 em{font-family:Georgia,serif}.program-list{border-top:1px solid var(--line)}.program-list button{display:grid;grid-template-columns:60px 1fr 24px;align-items:start;gap:18px;width:100%;text-align:left;min-height:120px;padding:24px 0;background:transparent;border-bottom:1px solid var(--line);color:inherit}.program-time{font:12px/1.5 Mono,monospace;padding-top:3px}.program-list button>span:nth-child(2){display:flex;flex-direction:column;gap:9px}.program-list small{font:10px/1.5 Mono,monospace;letter-spacing:.03em}.program-list strong{font-size:clamp(22px,2vw,36px);font-weight:500;letter-spacing:-.055em;line-height:1.1}.program-list em{font-size:13px;line-height:1.5;font-style:normal;opacity:.7}.program-list button>span:last-child{font-size:24px;color:#a63b17}.oltre-community{padding:70px var(--gutter);display:grid;grid-template-columns:1.2fr 1fr;gap:24px 8vw;align-items:end;background:#db693a;color:#1c2117}.oltre-community h2{grid-area:2/1/4/2;font-size:clamp(48px,5vw,100px);font-weight:500;line-height:1;letter-spacing:-.065em}.oltre-community h2 em{font-family:Georgia,serif}.oltre-community>p:not(.kicker){grid-area:2/2;font-size:17px;line-height:1.6;max-width:39ch}.oltre-community>.primary-action{grid-area:3/2;margin:0;background:#172019;color:#f7ebd7}
 /* Navigation and local demo dialogs. */
 .demo-switcher{display:flex;align-items:center;gap:10px 28px;flex-wrap:wrap;padding:26px 4.2vw;background:#141612;color:#f2f1eb;font-size:13px}.demo-switcher>span{font:11px/1.5 Mono,monospace;opacity:.68;margin-right:auto}.demo-switcher a{display:flex;align-items:center;min-height:44px;border-bottom:1px solid transparent}.demo-switcher a[aria-current]{color:#dfff00;border-color:currentColor}.demo-footer{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;padding:20px 4.2vw 34px;background:#141612;color:#f2f1eb}.demo-footer p{font-size:12px;line-height:1.65;opacity:.72;max-width:68ch}.demo-footer>a{font-size:13px;min-height:44px;display:flex;align-items:center}.demo-status{margin:0;padding:0 4.2vw 25px;font-size:13px;background:#141612;color:#f2f1eb}.demo-status:empty{padding:0}.no-script{padding:30px;font-size:17px}
 body[data-scene=shift]{--dialog-paper:#ecece5;--dialog-ink:#191b18;--dialog-action:#ba4425}body[data-scene=vela]{--dialog-paper:#f0e7d7;--dialog-ink:#45291e;--dialog-action:#763d2b}body[data-scene=nude]{--dialog-paper:#e6e8dd;--dialog-ink:#151a10;--dialog-action:#334125}body[data-scene=basilico]{--dialog-paper:#f2e5cf;--dialog-ink:#773c2e;--dialog-action:#773c2e}body[data-scene=oltre]{--dialog-paper:#eeeae0;--dialog-ink:#1b211c;--dialog-action:#a63b17}
@@ -51,5 +51,138 @@ dialog{width:min(520px,calc(100% - 32px));padding:48px 36px 32px;margin:auto;bor
 }
 @media(max-width:370px){.site{--gutter:20px}.site-nav{gap:8px}.cacao-logo{font-size:23px;gap:7px}.cacao-logo>span{font-size:6px}.site-logo.luma-logo>span{max-width:45px;font-size:7px}.oltre-logo{font-size:32px;gap:7px}.oltre-logo>span{max-width:47px;font-size:6px}.site-nav .nav-action{font-size:11px}.oltre-nav .nav-action{font-size:10px;padding-inline:9px}.hero-copy h1{font-size:61px}.cacao-hero h1{font-size:70px}.hero-description{font-size:15px}.luma-hero .kicker{font-size:9px;gap:7px}.hero-visual figcaption{font-size:8px}.hero-visual figcaption>span:last-child{font-size:9px}.program-list strong{font-size:21px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-@keyframes orbit-drift{0%{transform:translateY(3px) rotate(-2deg)}100%{transform:translateY(-3px) rotate(2deg)}}
-@media(prefers-reduced-motion:no-preference){body:not(.capture) .oltre-visual.is-onstage img{animation:orbit-drift 12s ease-in-out infinite alternate;will-change:transform}}
+@keyframes orbit-drift{0%{transform:translateY(5px) rotate(-6deg)}100%{transform:none}}
+@media(prefers-reduced-motion:no-preference){body:not(.capture) .oltre-visual.is-onstage img{animation:orbit-drift 3.8s cubic-bezier(.2,.6,.35,1) both}}
+
+/* Shared navigation belongs to the studio. The stores keep their own voice. */
+.demo-bar a, .demo-footer a, .site-nav nav a, .demo-switcher a, .dialog-close {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: .32em;
+  transition: text-decoration-color .16s ease;
+}
+.demo-bar a, .demo-footer a { color: #dfff00; text-decoration-color: currentColor; }
+.site-nav nav a:is(:hover,:focus-visible), .demo-switcher a:is(:hover,:focus-visible),
+.dialog-close:is(:hover,:focus-visible) { text-decoration-color: currentColor; }
+.demo-bar > span { flex-basis: auto; text-align: right; }
+.dialog-close { width: auto; padding: 0 12px; font-size: 14px; }
+.dialog-eyebrow { max-width: calc(100% - 55px); }
+dialog h2, .demo-confirmation { overflow-wrap: anywhere; }
+.dialog-primary { text-align: center; }
+.demo-form, .demo-form label, .demo-form select { min-width: 0; }
+.hero-copy h1, .details-section h2, .oltre-community h2 { text-wrap: balance; }
+.hero-description, .details-section p, .oltre-community p { text-wrap: pretty; }
+.hero-description { max-width: 39ch; }
+.site :is(.primary-action, .phase-buy, [aria-pressed=true], .oltre-nav .nav-action):focus-visible,
+.dialog-primary:focus-visible { outline-offset: -6px; outline-width: 2px; }
+.luma-services button, .program-list button { grid-template-columns: 2.6em minmax(0,1fr) max-content; }
+.program-list button { grid-template-columns: 60px minmax(0,1fr) max-content; }
+.luma-services button > .row-action:last-child, .program-list button > .row-action:last-child {
+  font: 12px/1.5 Mono,monospace;
+  align-self: center;
+  text-decoration: underline;
+  text-underline-offset: .35em;
+}
+.luma-services strong, .program-list strong { overflow-wrap: anywhere; }
+.luma-visual figcaption > span:last-child, .oltre-visual figcaption > span:last-child { font: inherit; }
+.oltre-community .primary-action { justify-content: center; }
+.basilico-menu-link { text-decoration: underline; text-underline-offset: .3em; }
+:is(.nav-action,.primary-action,.phase-buy,.dialog-primary) { transition: opacity .12s ease; }
+
+/* Four bank indicators recall the pad grid on the instrument. */
+.phase-editions [data-edition] { position: relative; }
+.phase-editions [data-edition]::after {
+  content: ""; position: absolute; bottom: 4px; left: calc(50% - 10px);
+  width: 21px; height: 3px;
+  background: repeating-linear-gradient(90deg, #ff905f 0 3px, transparent 3px 6px);
+  transform: scaleX(0); transform-origin: left center;
+  transition: transform .18s steps(4);
+}
+.phase-editions [aria-pressed=true]::after { transform: scaleX(1); }
+.phase-editions [aria-pressed=false]:is(:hover,:focus-visible)::after { transform: scaleX(1); background-color: #ba4425; }
+.phase-buy [data-price], .cacao-hero .primary-action span:last-child { font: 13px/1.3 Mono,monospace; }
+
+/* Twelve squares on the box, each one representing a tasting. */
+.cacao-selection { position: relative; padding-right: 72px; }
+.cacao-selection::after {
+  content: ""; position: absolute; right: 0; bottom: 0; width: 54px; height: 40px;
+  background: repeating-linear-gradient(90deg, transparent 0 11px, var(--background) 11px 14px),
+              repeating-linear-gradient(0deg, #763d2b 0 11px, transparent 11px 14px);
+}
+.focus-mark, .orbit-mark, .basilico-hero .primary-action::after {
+  width: 28px; height: 22px; flex: none; position: relative;
+}
+.focus-mark::before, .focus-mark::after, .orbit-mark::before, .orbit-mark::after {
+  content: ""; position: absolute; inset: 0; border: 1.5px solid currentColor;
+  transition: transform .32s cubic-bezier(.18,.73,.32,1);
+}
+.focus-mark::before, .focus-mark::after { width: 6px; }
+.focus-mark::before { border-right: 0; right: auto; }
+.focus-mark::after { border-left: 0; left: auto; }
+.luma-hero .primary-action:is(:hover,:focus-visible) .focus-mark::before { transform: translateX(5px); }
+.luma-hero .primary-action:is(:hover,:focus-visible) .focus-mark::after { transform: translateX(-5px); }
+.orbit-mark::before, .orbit-mark::after { border-radius: 50%; inset: 4px 0; transform: rotate(38deg); }
+.orbit-mark::after { transform: rotate(-38deg); }
+.oltre-hero .primary-action:is(:hover,:focus-visible) .orbit-mark::before { transform: rotate(75deg); }
+.oltre-hero .primary-action:is(:hover,:focus-visible) .orbit-mark::after { transform: rotate(-10deg); }
+.basilico-hero .primary-action::after {
+  content: ""; width: 23px; height: 14px;
+  background: linear-gradient(155deg,currentColor 46%, transparent 47% 54%, currentColor 55%);
+  border-radius: 90% 0; transform: rotate(-12deg); transform-origin: left bottom;
+  transition: transform .28s ease;
+}
+.basilico-hero .primary-action:is(:hover,:focus-visible)::after { transform: rotate(-30deg); }
+@media (prefers-reduced-motion:no-preference) {
+  body:not(.capture) dialog[open] { animation: demo-open .2s ease-out both; }
+  body:not(.capture) .cacao-selection::after { animation: unwrap .48s steps(4) both; }
+  .row-action, .phase-buy [data-price], .cacao-hero .primary-action span:last-child {
+    transition: transform .2s ease-out;
+  }
+  button:is(:hover,:focus-visible) :is(.row-action,[data-price]), .cacao-hero .primary-action:is(:hover,:focus-visible) span:last-child {
+    transform: translateX(-4px);
+  }
+}
+@keyframes demo-open { from { opacity: 0; transform: translateY(8px); } }
+@keyframes unwrap { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@media (max-width: 940px) {
+  .site-nav { gap: 12px; }
+  .site-nav nav { gap: 15px; }
+  .luma-services button, .program-list button { grid-template-columns: 48px minmax(0,1fr); gap: 8px; }
+  .luma-services button { grid-template-columns: 26px minmax(0,1fr); }
+  .row-action { grid-column: 2; justify-self: start; }
+  .hero-copy .primary-action { gap: 12px; }
+}
+@media (max-width: 370px) {
+  .demo-bar { gap: 8px; }
+  .demo-bar a { flex-basis: 145px; }
+  .site-nav { gap: 5px; }
+  .luma-nav .nav-action { font-size: 10px; }
+  .demo-form { grid-template-columns: minmax(0,1fr); }
+  .dialog-primary { padding-inline: 8px; }
+}
+@media (max-width: 330px) {
+  .phase-store .phase-editions button { padding-inline: 10px; }
+  .phase-store .phase-intro h1 { font-size: 54px; }
+}
+/* Type and framing are set against the actual product photographs. */
+.phase-store .phase-intro h1 span { letter-spacing: -.042em; }
+.oltre-hero .hero-copy h1 { letter-spacing: -.055em; }
+@media (min-width: 761px) and (hover: hover) {
+  .luma-visual::before, .luma-visual::after {
+    content: ""; pointer-events: none; position: absolute;
+    top: 34%; bottom: 34%; width: 3%; border: solid var(--text); border-width: 1px 0;
+    opacity: 0; transition: opacity .16s ease, transform .35s cubic-bezier(.16,1,.3,1);
+  }
+  .luma-visual::before { left: 26%; border-left-width: 1px; transform: translateX(-24px); }
+  .luma-visual::after { right: 26%; border-right-width: 1px; transform: translateX(24px); }
+  .luma-hero:has(.primary-action:is(:hover,:focus-visible)) .luma-visual::before,
+  .luma-hero:has(.primary-action:is(:hover,:focus-visible)) .luma-visual::after {
+    opacity: .8; transform: translateX(0);
+  }
+}
+@media (max-width: 550px) {
+  .demo-switcher { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+  .demo-switcher > span { grid-column: 1 / -1; margin: 0 0 8px; }
+  .demo-switcher a { border-top: 1px solid #f2f1eb30; }
+  .demo-switcher a[aria-current] { border-top-color: #dfff00; border-bottom-color: transparent; }
+}
