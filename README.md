@@ -1,10 +1,8 @@
 # Space Media Studio
 
-Studio creativo di **Gabriele Capponi e Mattia Tanzi**, a Parma. Creiamo **siti web, e-commerce, loghi, identità, video, animazioni 3D e campagne**. Affianchiamo aziende, APS e ASD nella progettazione e nelle candidature a bandi.
+Studio creativo di **Gabriele Capponi e Mattia Tanzi**, a Parma. [Apri il sito](https://gabrielecapponi-ux.github.io/space-media-studio/).
 
-[Apri il sito](https://gabrielecapponi-ux.github.io/space-media-studio/)
-
-La home attraversa il segno Space e presenta cinque servizi. La scultura, i riflessi e la ghiera sono costruiti in tempo reale con Three.js. La pagina usa lo scorrimento del browser, con una composizione dedicata per il telefono. I film di prodotto sono girati in Blender. `index.html` serve la pagina principale, `atelier.html` la stessa esperienza esclusa dai motori di ricerca.
+L’obiettivo Space 35 apre il percorso fra i sette servizi dello studio. La luce dello sfondo accompagna il passaggio da un progetto all’altro. Su telefono i film e le scene occupano tutta la larghezza dello schermo. Ogni servizio ha un modulo per preparare una bozza su WhatsApp. Le demo mostrano attività di fantasia. La pagina principale è `index.html`. La pagina `atelier.html` è esclusa dai motori di ricerca.
 
 ## Sviluppo e pubblicazione
 
@@ -27,14 +25,16 @@ Vite genera `dist/`. Il ramo `main` conserva i sorgenti e GitHub Pages pubblica 
 
 La [guida della cartella](docs/WORKSPACE.md) distingue file attivi, archivi, memoria locale e siti cliente. `npm run assets:check` verifica gli asset attivi del manifest di consegna; `npm test` comprende anche le verifiche di asset e pubblicazione. `npm run context:backup` conserva una copia verificata della memoria locale. Il deploy usa esclusivamente un commit già presente su `main` remoto, costruito e testato in una cartella temporanea: le modifiche locali non entrano nel rilascio.
 
-Il menu Servizi e la barra dei capitoli portano direttamente alle cinque sezioni. I prodotti e le attività nelle demo sono esempi realizzati dallo studio.
+Il menu Servizi e la barra dei capitoli portano direttamente alle sette sezioni. I prodotti e le attività nelle demo sono esempi realizzati dallo studio.
 
 | Servizio | Esempio visivo | Metodo |
 | --- | --- | --- |
 | Siti web ed e-commerce | PHASE 01, CACAO ATELIER, LUMA, BASILICO e OLTRE | Schermate delle cinque demo funzionanti. Fotografie Cycles del campionatore SHIFT PHASE 01 |
 | Loghi e identità | CACAO ATELIER: cofanetto, cioccolato e identità coordinata | Geometria, materiali, cerniera e animazione Blender originali |
 | Video e animazioni 3D | LUMA: corpo, obiettivo, diaframma e selettori in movimento | Geometria e meccanismi animati in Blender Cycles, fotogrammi nativi e composizione portrait dedicata |
-| Social e campagne | SHIFT PHASE 01 in verticale, quadrato e banner | Artwork della campagna ricavati dallo stesso modello 3D usato nello shop |
+| Social e campagne Meta Ads | SHIFT PHASE 01 in verticale, quadrato e banner | Artwork della campagna ricavati dallo stesso modello 3D usato nello shop |
+| Google e AI | Un forno di quartiere visto dalla strada | Scena notturna in Three.js, edifici e insegna con materiali procedurali |
+| Eventi privati e aziendali | Prova luci su un palco | Proiezione in prospettiva dei tralicci e dei fasci su Canvas 2D |
 | Progetti e bandi | Idea, scrittura insieme, candidatura e progetto possibile | Percorso SVG, disegno Space e tavole Higgsfield, linea sul giallo e camera animata |
 
 Le miniature WebP sono derivate dalle immagini dei progetti. La pagina usa i film locali elencati in `config/agency-assets.json`.
@@ -48,8 +48,9 @@ Ogni servizio propone una domanda specifica. Il modulo prepara una bozza per Wha
 ## Movimento e riproduzione
 
 - `src/regia.js` coordina scene, scorrimento, indice, contatti e finestre di dialogo. `src/regia.css` adatta il layout al formato e lascia leggibile il documento con JavaScript disattivato.
-- La breve costruzione dello studio compare al primo ingresso della sessione e si può saltare. Ancore dirette, movimento ridotto e risparmio dati portano al contenuto. Se la riproduzione è bloccata viene sbloccata la navigazione.
-- `src/space-optic.js` carica Three.js separatamente. La geometria ha cinque strati e un foro passante. Con WebGL 2 indisponibile rimane il segno vettoriale.
+- L’apertura mostra subito il poster e il testo. Il modulo Three.js e le scene si caricano separatamente. La navigazione rimane utilizzabile con movimento ridotto o se WebGL non è disponibile.
+- `src/space-optic.js` costruisce in tempo reale la montatura, la ghiera e le lenti dello Space 35. Lo scorrimento separa i componenti. Il puntatore o un tocco laterale spostano l’inquadratura.
+- `src/citta.js` e `src/palco.js` mostrano il negozio e il palco quando si raggiungono le sezioni Google e AI ed Eventi. `#search`, `#events`, `#ads`, `#organizzazione` e `#ricerca` aprono le rispettive sezioni o schede.
 - `src/space-motion.js` descrive apertura, chiusura e passaggio fra capitoli. La posizione sul documento è la sorgente del movimento. Il comando Pausa ferma i film e il 3D.
 - `src/space-media.js` sceglie i file per orientamento e connessione. Riproduce un solo film alla volta. Se il browser rifiuta l’avvio automatico compare «Avvia il film». I formati touch riducono la quantità di dati trasferiti. Il percorso bandi continua a usare `src/funding-journey.js`.
 

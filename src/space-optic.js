@@ -1,182 +1,195 @@
-// Space Media Studio | Il segno a quattro punte, scomposto in cinque pezzi lavorati.
+// Space 35. A machined lens, with a separate moving focus ring and front cell.
 import {WebGLRenderer,Scene,PerspectiveCamera,Mesh,ShaderMaterial,Group,
-  BufferGeometry,Float32BufferAttribute,CanvasTexture,RingGeometry} from 'three';
-const pi=Math.PI,tau=2*pi;
-function plate(n){
- // Campionamento polare del bordo. Il raccordo sulle punte mantiene i riflessi continui.
- const a=[],uv=[],tri=[];
- const r=t=>{let x=Math.sqrt(Math.cos(t)**2+.00008),y=Math.sqrt(Math.sin(t)**2+.00008);
-   return 1.88/(Math.max(x,y)+2.41*Math.min(x,y))};
- const loops=[
-   [.392,-.084],[.379,-.079],[.37,-.067],[.368,-.053],[.368,.051],[.372,.064],[.383,.077],[.399,.083],
-   [.42,.084],[.439,.084],[.442,.081],[.447,.081],[.451,.084],[.46,.084],
-   ...Array.from({length:16},(_,i)=>[t=>.46+(r(t)-.492)*(i+1)/16,t=>.084+.022*Math.sin(pi*(i+1)/16)*Math.min(1,r(t)-.4)]),
-   [t=>r(t)-.020,.081],[t=>r(t)-.009,.073],[t=>r(t)-.002,.063],[t=>r(t),.047],
-   [t=>r(t),-.047],[t=>r(t)-.004,-.062],[t=>r(t)-.015,-.076],[t=>r(t)-.032,-.084]
- ];
- for(let j=0;j<loops.length;j++)for(let i=0;i<n;i++){
-   let t=i*tau/n, [rad,h]=loops[j].map(k=>typeof k==='function'?k(t):k);
-   a.push(rad*Math.cos(t),rad*Math.sin(t),h);
-   uv.push(.5+.25*rad*Math.cos(t),.5+.25*rad*Math.sin(t));
-   const u=j*n+i,v=j*n+(i+1)%n,w=((j+1)%loops.length)*n+i,y=((j+1)%loops.length)*n+(i+1)%n;
-   tri.push(u,w,y,u,y,v);
- }
- let geo=new BufferGeometry;
- geo.setAttribute('position',new Float32BufferAttribute(a,3));
- geo.setAttribute('uv',new Float32BufferAttribute(uv,2));
- geo.setIndex(tri);geo.computeVertexNormals();geo.computeBoundingSphere();return geo;
+  BufferGeometry,Float32BufferAttribute,CanvasTexture,RepeatWrapping} from 'three';
+const pi=Math.PI;
+function markings(){
+  const c=document.createElement('canvas');
+  c.width=4096;c.height=512;
+  const ctx=c.getContext('2d');
+  ctx.fillStyle='#000';ctx.fillRect(0,0,c.width,c.height);
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  const label=(txt,x,y,size,color='#fff')=>{
+    ctx.fillStyle=color;ctx.font='600 '+size+'px Arial, sans-serif';ctx.fillText(txt,x,y);
+  };
+  label('S P A C E    M E D I A    S T U D I O',2048,66,54);
+  label('C I N E    3 5     /     1 : 1 . 4',3340,66,46);
+  label('P A R M A     ·     I T A L I A',746,66,46);
+  for(const x of [0,1360,2736,4096]){
+    ctx.beginPath();ctx.fillStyle='#f31';ctx.arc(x,64,15,0,2*pi);ctx.fill();
+  }
+  for(let i=0;i<240;i++){
+    const x=i/240*4096;ctx.fillStyle=i%30===0?'#f31':'#ddd';
+    ctx.fillRect(x-1,148,i%5?2:4,i%5?18:40);
+    if(i%10===5)label(['1.4','2','2.8','4','5.6','8','11','16','22','32','∞','35'][Math.floor(i/10)%12],x,236,54);
+    if(i%20===10)label(['10','15','20','35','50','75','∞','0.5','1','2','3','5'][Math.floor(i/20)],x,388,57);
+    ctx.fillStyle=i%10?'#eee':'#ff4411';ctx.fillRect(x,433,i%5?2:5,i%5?14:38);
+  }
+  const tex=new CanvasTexture(c);tex.wrapS=RepeatWrapping;tex.anisotropy=4;return tex;
 }
-function etching(){
- const c=document.createElement('canvas');c.width=c.height=1536;const q=c.getContext('2d');
- q.translate(768,768);q.fillStyle='white';q.scale(1.5,1.5);
- for(let i=0;i<120;i++){q.save();q.rotate(i*tau/120);q.fillRect(-.65,-110,1.3,i%5?2.8:6.5);q.restore()}
- q.font='bold 12px monospace';q.textAlign='center';
- for(let i=0;i<4;i++){q.rotate(pi/2);q.save();q.translate(0,-180);q.rotate(-pi/2);q.fillText(['P A R M A     —     I T','S P A C E   M E D I A','S T U D I O     0 1','F  /  2 . 8'][i],0,3);q.restore()}
- return new CanvasTexture(c)
+// Lathe profile. Each pair of vertices shares one bevel normal. The last
+// coordinate selects the finish: anodised, knurled, alloy, enamel or glass.
+function lathe(profile,n){
+  const pos=[],norm=[],attrs=[],idx=[];
+  for(let j=1;j<profile.length;j++){
+    const [r,z]=profile[j-1],[r2,z2,m=0]=profile[j];
+    const d=Math.hypot(r2-r,z2-z);
+    if(!d)continue;
+    const off=pos.length/3;
+    for(let i=0;i<=n;i++){
+      const a=i*2*pi/n,x=Math.sin(a),y=Math.cos(a);
+      for(const [rad,depth] of [[r,z],[r2,z2]]){
+        pos.push(rad*x,rad*y,depth);
+        norm.push(x*(z2-z)/d,y*(z2-z)/d,(r-r2)/d);
+        attrs.push(i/n,rad,m);
+      }
+      const k=off+i*2;
+      if(i<n)idx.push(k,k+1,k+3,k,k+3,k+2);
+    }
+  }
+  const geo=new BufferGeometry();
+  for(const [name,arr] of [['position',pos],['normal',norm],['detail',attrs]])geo.setAttribute(name,new Float32BufferAttribute(arr,3));
+  geo.setIndex(idx);return geo;
 }
 const vertexShader=`
-varying vec3 N,P,V;
-varying vec2 U;
-void main(){
- vec4 mv=modelViewMatrix*vec4(position,1.);
- N=normalize(normalMatrix*normal); P=position;V=-mv.xyz;U=uv;
- gl_Position=projectionMatrix*mv;
-}`;
+ attribute vec3 detail;
+ varying vec3 data,P,V,N;
+ void main(){
+   vec4 mv=modelViewMatrix*vec4(position,1.);
+   P=position;N=normalMatrix*normal;V=-mv.xyz;data=detail;
+   gl_Position=projectionMatrix*mv;
+ }`;
 const fragmentShader=`
-uniform float piece;
-uniform sampler2D stamp;
-varying vec3 N,P,V;
-varying vec2 U;
-float band(float x, float m,float width){float d=(x-m)/width;return exp(-d*d);}
-float noise(vec2 p){return fract(sin(dot(p, vec2(41.378, 63.147)))*4358.1);}
-void main(){
- vec3 n=normalize(N), eye=normalize(V);
- float l=length(P.xy);
- float phi=atan(P.y,P.x);
- float lum=piece==0.?texture2D(stamp,U).a:0.;
-
- float f=pow(1.-clamp(dot(n,eye),0.,1.),3.);
- vec3 R=reflect(-eye,n);
- float y=R.y+.27*R.x+.18*R.z +.015*P.x;
- float u=R.x-.20*R.y+.08*P.y;
- float key=band(y,.51,.28)*.78 + band(y,.35,.024)*.24 + band(y,.66,.03)*.16;
- float fill=band(u,-.76,.18)*.7+band(u,-.95,.027)*.48+band(u,.80,.095)*.75;
- float rim=band(y,-.79,.16)*.86+band(y,-.59,.036)*.42+band(y,.96,.04)*.55;
- float sky=key+fill+rim;
- float grain=noise(floor(P.xy*464.))-.5;
- float turned=sin(l*1680.)*(1.-smoothstep(.001,.0035,fwidth(l)));
- float grooves=smoothstep(.35,.8,cos(phi*144.))*(1.-smoothstep(.37,.377,l));
- float side=1.-smoothstep(.045,.07,abs(P.z));
- float lines=.8*band(P.z,.027,.003)+.7*band(P.z,-.027,.003);
- vec3 steel=vec3(.85,.89,.97)*(.047+sky*.89+.15*f)+vec3(.085,.062,.032)*key;
- steel+=vec3(.22,.235,.25)*band(y,-.22,.31)+vec3(.15,.16,.17)*band(u,.18,.44);
- steel*=.85+.28*smoothstep(-1.,1.,P.y+P.x*.29);
- steel+=vec3(.035)*grain+turned*.028;
- vec3 ink=vec3(.036,.039,.042)+sky*vec3(.30,.31,.32)+.06*f;
- vec3 lime=vec3(.868,.998,.012)*(.74+.26*n.y+.16*n.z+.05*grain)+vec3(.28)*pow(clamp(sky,0.,1.),4.);
- vec3 c=steel;
- if(piece==1. || piece==3.) c=ink;
- if(piece==2.) c=lime;
- if(piece==4.) c=steel*.8;
- c*=1.-.56*grooves-.26*lines*side;
- if(piece==0.){
-   c=mix(c,lime,band(P.z,0.,.009)*side);
-   c=mix(c,mix(vec3(.03),vec3(.98),1.-smoothstep(.31,.52,c.g)),lum*.93*step(.078,P.z));
-   c+=vec3(.38,.47,.02)*band(l,.389,.012);
+ varying vec3 data,P,V,N;
+ uniform sampler2D stamp;
+ uniform float t;
+ float band(float a,float w){float v=a/w;return exp(-v*v);}
+ float shine(vec2 p,vec2 size){vec2 u=p/size;return exp(-dot(u,u));}
+ float dust(vec2 p){vec3 a=fract(vec3(p.xyx)*.1031);a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
+ mat2 rot(float v){return mat2(cos(v),sin(v),-sin(v),cos(v));}
+ vec3 glass(vec2 p,vec2 slope){
+   // Virtual images of studio strip lights reflected at different depths.
+   float r=length(p);
+   vec2 q=p+slope*.32;
+   float l=length(q),a=atan(q.y,q.x);
+   float pupil=.277+.049*sin(t*.71);
+   float iris=l*cos(mod(a+t*.055, .698132)-.349066);
+   vec3 g=vec3(.014,.019,.027);
+   float f=mod(a-1.6*l+t*.055,.698132);
+   if(iris>pupil){
+     g+=vec3(.112,.131,.172)*(.4+.56*f+.3*sin(2.*a-1.2));
+     g+=vec3(.21,.22,.24)*band(f-.011,.012);
+   }
+   g+=vec3(.36,.14,.012)*band(iris-pupil,.007);
+   g*=1.-smoothstep(.48,.62,l);
+   g+=vec3(.04,.074,.1)*band(l-.63,.15);
+   g+=vec3(.018,.021,.023)*cos(l*186.)*band(l-.74,.14);
+   g+=vec3(.22,.41,.5)*band(l-.72,.008)*smoothstep(-.5,.9,sin(a*2.));
+   g+=vec3(.85,.21,.03)*band(l-.83,.011)*max(0.,cos(a*2.+1.));
+   vec2 u=rot(-.54+.19*sin(.35*t))*(p+.6*slope);
+   vec2 v=rot(.36)*(p-.32*slope);
+   vec2 b=rot(.5)*p;
+   float h=length((b-vec2(.31,.28)+.2*slope)*vec2(.94,1.12));
+   g+=vec3(.16,.29,.74)*band(h-.64,.13)*smoothstep(.25,.87,b.y);
+   g+=vec3(.22,.38,.77)*shine(v-vec2(.16,.44),vec2(.66,.27));
+   g+=vec3(.76,.27,.11)*shine(u-vec2(.32,-.44),vec2(.57,.18));
+   g+=vec3(1.,.51,.21)*shine(u-vec2(.24,-.42),vec2(.32,.048));
+   g+=vec3(.41,.14,.43)*shine(u+vec2(.32,.22),vec2(.51,.18));
+   g+=vec3(.82,.88,.97)*shine(v-vec2(-.26,.39),vec2(.27,.041));
+   g+=vec3(.55,.8,1.)*shine(v-vec2(-.26,.48),vec2(.21,.012));
+   g+=vec3(.22,.62,.56)*band(length(v-vec2(.03,-.21))-.86,.022)*max(0.,-v.x);
+   g+=vec3(.94,.33,.06)*band(length(v+vec2(.12,-.16))-.96,.04)*max(0.,v.x);
+   g+=vec3(.98,.44,.21)*shine(v+vec2(-.55,.29),vec2(.057,.023));
+   g+=vec3(.4,.6,.87)*shine(u-vec2(.03,.175),vec2(.05,.024));
+   return g*(1.-.6*smoothstep(.90,1.,r));
  }
- if(piece==1.||piece==3.) c+=vec3(.40,.48,.015)*band(P.z,piece==1.?-.07:.07,.057);
- gl_FragColor=vec4(clamp(c,0.,1.),1.);
-}`;
-
-// Physical mask on the moving seam. Its projected inner radius coincides
-// with the HTML clip, including when a gesture reverses in mid-transition.
-function opticalRing() {
-  const geo=new RingGeometry(.988,1.072,224);
-  const material=new ShaderMaterial({
-    uniforms:{turn:{value:0}},
-    vertexShader:`
-      varying vec2 p;
-      void main(){
-        p = position.xy;
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.);
-      }`,
-    fragmentShader:`
-      varying vec2 p;
-      uniform float turn;
-      void main(){
-        float r=length(p);
-        if(r>1.072 || r<.988) discard;
-        float a=atan(p.y,p.x)+turn;
-        float light=.48+.34*sin(4.*a)+.15*cos(9.*a);
-        float bevel=.17+.83*abs(cos(121.*r));
-        vec3 c=vec3(.75,.78,.81)*light*bevel;
-        if(r>1.002 && r<1.052){
-          c=vec3(.062,.065,.067)*(.6+light);
-          if(cos(100.*a)>.91 && r<1.029)c+=.55;
-          if(cos(20.*a)>.989 && r<1.044)c=vec3(.88,1.,.04);
-        }
-        if(r<.997)c=vec3(.87,.98,.04);
-        gl_FragColor=vec4(c,1.);
-      }`
-  });
-  return new Mesh(geo,material);
-}
-export function createOptic(canvas,refresh) {
+ void main(){
+   float z=P.z,r=data.y,m=data.z;
+   vec3 n=normalize(N),eye=normalize(V);
+   if(m>7.5){
+     vec3 k=glass(P.xy/.979,(eye.xy-n.xy)*.74);
+     gl_FragColor=vec4(k,1.);return;
+   }
+   float a=atan(P.y,P.x);
+   float ridge=0.;
+   if(abs(m-1.)<.1){
+     float teeth=cos(180.*a);
+     float blur=1.-smoothstep(.012,.036,fwidth(a));
+     ridge=blur*smoothstep(.20,.92,teeth);
+     n=normalize(n+vec3(n.y,-n.x,0.)*sin(a*180.)*blur*.25);
+   }
+   vec3 R=reflect(-eye,n);
+   float y=R.y+.28*R.x,x=R.x-.36*R.y;
+   float key=band(y-.62,.39)+.78*band(y-.43,.06)+.61*band(x+.86,.052);
+   float fill=band(x-.3,.29)*.87+band(y+.9,.28)*.56;
+   float rim=band(y+.47,.13)+band(x-.84,.18)*.94;
+   float edge=pow(1.-abs(dot(n,eye)),3.);
+   float sky=.26+.5*sin(a+.45)+.32*sin(a*3.);
+   vec3 gold=vec3(1.,.30,.095);
+   vec3 cold=vec3(.73,.83,.98);
+   vec3 light=key*cold+.56*fill*vec3(.86,.87,.91)+rim*gold;
+   float grain=dust(floor(vec2(a*1570.,(r+z)*1180.)))-.5;
+   vec3 c=vec3(.041,.045,.054)+light*.176+grain*.035+sky*.043+edge*.075;
+   c+=.015*sin(726.*(r+z))*(1.-smoothstep(.001,.006,fwidth(r+z)));
+   if(m==1.)c*=.89-.68*ridge;
+   if(m==2.)c=vec3(.115,.12,.13)+.67*light+grain*.055+.12*sky;
+   if(m==3.)c=vec3(.78,.135,.021)+vec3(.26,.24,.14)*key+rim*gold*.24;
+   if(m==4.)c*=.22;
+   if(m==7.)c*=.52+.37*sin(156.*r);
+   if(m==5.||m==6.||m==9.){
+     float v=m==5.?1.-(1.524-r)*.25/.245:(m==6.?.70-(z-.123)*.232/.33:.354-(z+.62)*.283/.35);
+     vec3 ink=texture2D(stamp,vec2(fract(data.x+.5),v)).rgb;
+     c=mix(c,vec3(.99,.97,.85)*(.72+.18*key)+.17*gold*rim,ink.g);
+     c=mix(c,gold,max(0.,ink.r-ink.g));
+   }
+   gl_FragColor=vec4(max(c,vec3(.008)),1.);
+ }`;
+export function createOptic(canvas,refresh){
   const gl=canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'});
   if(!gl)return null;
   const renderer=new WebGLRenderer({canvas,context:gl,alpha:true,antialias:true});
-  const scene=new Scene(),camera=new PerspectiveCamera(38,1,.05,110);
-  const unit=new Group(),ring=opticalRing();
-  scene.add(unit,ring);
-  const geo=plate(innerWidth<820?168:256),stamp=etching(),parts=[];
-  for(let i=0;i<5;i++){
-    const mesh=new Mesh(geo,new ShaderMaterial({vertexShader,fragmentShader,uniforms:{piece:{value:i},stamp:{value:stamp}}}));
-    parts.push(mesh);unit.add(mesh);
+  const scene=new Scene(),camera=new PerspectiveCamera(32,1,.05,60);
+  const unit=new Group();scene.add(unit);
+  const tex=markings();
+  const mat=new ShaderMaterial({vertexShader,fragmentShader,uniforms:{stamp:{value:tex},t:{value:0}}});
+  const parts=[];
+  function part(profile){
+    const mesh=new Mesh(lathe(profile,innerWidth<700?220:320),mat);
+    unit.add(mesh);parts.push(mesh);return mesh;
   }
-  let last='',lost=false;
-  camera.position.z=6.9;
+  const base=part([[1.25,-1.27],[1.285,-1.24,2],[1.285,-1.09],[1.44,-1.08,4],[1.48,-1.045,2],[1.48,-1,2],[1.47,-.98,4],[1.47,-.805,1],[1.43,-.78],[1.37,-.76,2],[1.37,.64,4],[.88,.64]]);
+  const focus=part([[1.435,-.791],[1.498,-.76],[1.51,-.742,2],[1.51,-.702],[1.51,-.685,3],[1.51,-.62],[1.51,-.27,9],[1.51,-.244],[1.49,-.225,2],[1.49,-.20,4],[1.548,-.185],[1.551,-.156,2],[1.551,.015,1],[1.511,.043],[1.511,.084,4],[1.526,.11],[1.526,.123,2],[1.526,.452,6],[1.526,.47],[1.505,.49,2],[1.326,.49]]);
+  const hood=part([[1.32,.522],[1.527,.522,4],[1.575,.556,2],[1.575,.594],[1.575,.638,3],[1.575,.668],[1.596,.689,2],[1.596,.871,1],[1.596,.895],[1.569,.92,2],[1.555,.92],[1.54,.913,4],[1.525,.92,2],[1.28,.92,5],[1.26,.912,2],[1.24,.91,4],[1.22,.91],[1.19,.882,2],[.993,.63,7],[.974,.622,4],[.937,.621]]);
+  const glass=part([[.925,.58],[.991,.61,2],[.991,.635],[.979,.656,2],[0,.656,8]]);
+  const core=part([[.998,-.16],[1.09,-.13,2],[1.09,.12],[1.148,.13,2],[1.148,.185,3],[1.09,.196],[1.09,.41,1],[1.06,.431,2],[.89,.431,4]]);
+  camera.position.z=7.6;
+  let wh='',lost=false;
   const lose=e=>{e.preventDefault();lost=true;refresh()};
-  const resume=()=>{last='';lost=false;refresh()};
-  canvas.addEventListener('webglcontextlost',lose);
-  canvas.addEventListener('webglcontextrestored',resume);
+  const resume=()=>{lost=false;wh='';refresh()};
+  canvas.addEventListener('webglcontextlost',lose);canvas.addEventListener('webglcontextrestored',resume);
   return {
-    render({w,h,mobile,enter=1,zoom=0,pitch=0,yaw=0,twist=0,explode=0,tail=false,radius=0,spin=0,ratio=1.6}) {
-      if(lost)return false;
-      const wh=w+'-'+h+'-'+ratio;
-      if(wh!==last){
-        last=wh;camera.aspect=w/h;
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio,ratio,Math.sqrt(2350000/(w*h))));
+    render({w,h,time,zoom,dx,dy,ratio}){
+      if(lost||!w||!h)return false;
+      const key=w+'-'+h+'-'+ratio;
+      if(wh!==key){
+        wh=key;camera.aspect=w/h;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio,ratio,Math.sqrt(1760000/(w*h))));
         renderer.setSize(w,h,false);
       }
-      ring.visible=radius>0;
-      unit.visible=!ring.visible;
-      const cx=mobile?.5:(tail?.788:.709);
-      const cy=mobile?(tail?.262:.301):.478;
-      if(ring.visible){
-        camera.zoom=1;
-        camera.clearViewOffset();
-        ring.position.y=.01*2*6.9*Math.tan(19*pi/180);
-        ring.scale.setScalar(2*6.9*Math.tan(19*pi/180)*radius/h);
-        ring.material.uniforms.turn.value=spin;
-      }else{
-        camera.zoom=1+zoom*zoom*zoom*21;
-        camera.setViewOffset(w,h,w*(.5-cx)*(1-zoom),h*(.5-cy)*(1-zoom),w,h);
-        const fit=mobile?Math.min(h<720?.39:.49,w/h*1.04):Math.min(h<530?.81:.965,w/h*.58);
-        unit.scale.setScalar(fit*(.85+.15*enter)*(tail?.74:1));
-        unit.rotation.set((.245+pitch)*(1-zoom),(-.54+yaw-1.42*(1-enter))*(1-zoom),-.24+twist+.63*zoom,'YXZ');
-        parts.forEach((mesh,i)=>{
-          const separation=2-i;
-          mesh.position.z=separation*(.209+explode*.18+(1-enter)*.35);
-          mesh.rotation.z=separation*(.013+.09*explode+.4*(1-enter))+.25*zoom*Math.sin(i+zoom*4);
-        });
-      }
-      renderer.render(scene,camera);
+      const ease=1-zoom,s=Math.sin(time*.49);
+      mat.uniforms.t.value=time;
+      const open=zoom*(2-zoom);
+      hood.position.z=open*1.28;glass.position.z=open*.62;focus.position.z=-open*.52;
+      base.position.z=-open*1.04;core.position.z=-open*.18;
+      hood.rotation.z=.09*s+.52*zoom;
+      focus.rotation.z=.27*Math.sin(time*.38)-zoom*1.5;
+      unit.rotation.set((-.31+dy*.18-.103*Math.cos(time*.51))*ease,(-.63+dx*.22+.15*s)*(1-open*.85)-.72*Math.sin(pi*zoom),.32+.17*Math.sin(time*.41)+.29*zoom,'YXZ');
+      camera.zoom=Math.min(1.09,w/h*1.205)*(1-.34*Math.sin(pi*zoom)+2.42*Math.pow(zoom,4));
+      camera.updateProjectionMatrix();renderer.render(scene,camera);
       return true;
     },
     dispose(){
+      parts.forEach(p=>p.geometry.dispose());mat.dispose();tex.dispose();renderer.dispose();
       canvas.removeEventListener('webglcontextlost',lose);canvas.removeEventListener('webglcontextrestored',resume);
-      geo.dispose();stamp.dispose();ring.geometry.dispose();ring.material.dispose();
-      parts.forEach(p=>p.material.dispose());renderer.dispose();
     }
   };
 }

@@ -1,5 +1,12 @@
 # Provenienza dei materiali — Space Media Studio
 
+## Obiettivo Space 35, il forno e il palco
+
+- `src/space-optic.js` genera per questa edizione l’ottica con profili torniti, incisioni su texture canvas e riflessi sintetici del vetro. `public/images/space-35.webp` è un fotogramma trasparente della stessa scena. `space-studio.jpg` è la copertina per le condivisioni, renderizzata dalla home a 1600 × 900.
+- `src/citta.js` genera il quartiere e il forno dimostrativo. L’insegna, la tenda, le facciate e le luci sono create nel codice. `public/images/citta.webp` deriva dal rendering WebGL.
+- `src/palco.js` proietta il modello delle strutture di scena e delle luci in Canvas 2D. Il poster `public/images/palco.webp` è un fotogramma della scena. La sala è un esempio, senza riferimenti a sedi o committenti.
+- La firma tipografica usa Space Grotesk locale. Il video di apertura del 12 novembre e la scultura a stella escono dalla pagina attiva. I film di prodotto, le demo web, l’acqua e il percorso bandi sono riutilizzati dalle edizioni documentate qui sotto.
+
 ## Attraverso il segno
 
 La nuova geometria in `src/space-optic.js` deriva dal simbolo dello studio. Superfici, incisioni, riflessi e ghiera sono procedurali. L’ingrandimento dei video reinterpreta il movimento di OSKEN già acquisito. I film e i materiali visivi rimangono quelli dello studio.
